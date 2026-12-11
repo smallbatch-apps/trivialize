@@ -70,7 +70,7 @@
             name="email"
             required
             autocomplete="email"
-            value={form?.email ?? 'embergess@gmail.com'}
+            value={form?.email ?? ''}
           />
         </label>
         <label class="flex flex-col gap-1.5">
@@ -81,7 +81,6 @@
             name="password"
             required
             autocomplete="current-password"
-            value="test123"
           />
         </label>
         <button
