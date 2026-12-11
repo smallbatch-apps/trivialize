@@ -22,8 +22,11 @@ func Connect() {
 
 	pool, err := pgxpool.New(context.Background(), dsn)
 	if err != nil {
-		log.Fatal("Failed to create pgx pool! \n", err.Error())
-		os.Exit(2)
+		log.Fatal("Failed to create pgx pool: ", err)
+	}
+
+	if err := pool.Ping(context.Background()); err != nil {
+		log.Fatal("Failed to reach the database: ", err)
 	}
 
 	log.Println("Connected to the database successfully")

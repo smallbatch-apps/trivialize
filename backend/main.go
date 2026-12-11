@@ -16,8 +16,12 @@ import (
 	"github.com/smallbatch-apps/trivialize/backend/routes"
 )
 
-func welcome(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("Welcome to the API!"))
+func health(w http.ResponseWriter, r *http.Request) {
+	if err := database.Database.Pool.Ping(r.Context()); err != nil {
+		http.Error(w, "database unreachable", http.StatusServiceUnavailable)
+		return
+	}
+	w.Write([]byte("ok"))
 }
 
 func setupRoutes() *chi.Mux {
@@ -31,7 +35,7 @@ func setupRoutes() *chi.Mux {
 	r.Use(middleware.Timeout(60 * time.Second))
 
 	// Routes
-	r.Get("/api", welcome)
+	r.Get("/api/health", health)
 
 	// unauthenticated so <img>/<audio> can load uploads directly
 	fileServer := http.FileServer(http.Dir(routes.UploadDir()))

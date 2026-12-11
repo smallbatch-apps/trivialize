@@ -9,7 +9,7 @@ export default defineRailway(() => {
     source: github(REPO, { branch: "main", rootDirectory: "/backend" }),
     build: { builder: "DOCKERFILE", watchPatterns: ["/backend/**"] },
     preDeploy: "/app/migrate",
-    healthcheck: "/api",
+    healthcheck: "/api/health",
     env: {
       PORT: "8080",
       DATABASE_DSN: db.env.DATABASE_URL,
@@ -20,7 +20,7 @@ export default defineRailway(() => {
       ADMIN_PASS: preserve(),
     },
     volumeMounts: {
-      "/data": volume("uploads"),
+      "/data": volume("uploads", { region: "asia-southeast1-eqsg3a", sizeMB: 5000 }),
     },
   });
 
