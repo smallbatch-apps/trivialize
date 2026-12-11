@@ -2,10 +2,13 @@ package middleware
 
 import (
 	"context"
-	"log"
+	"errors"
 	"net/http"
 	"os"
+	"strings"
+	"time"
 
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 )
 
@@ -13,18 +16,72 @@ type contextKey string
 
 const CompanyIDKey contextKey = "company_id"
 
+const tokenLifetime = 24 * time.Hour
+
+type Claims struct {
+	Email     string    `json:"email"`
+	CompanyID uuid.UUID `json:"company_id"`
+	jwt.RegisteredClaims
+}
+
+func jwtSecret() ([]byte, error) {
+	secret := os.Getenv("JWT_SECRET")
+	if secret == "" {
+		return nil, errors.New("JWT_SECRET is not set")
+	}
+	return []byte(secret), nil
+}
+
+func SignToken(email string, companyID uuid.UUID) (string, error) {
+	secret, err := jwtSecret()
+	if err != nil {
+		return "", err
+	}
+
+	claims := Claims{
+		Email:     email,
+		CompanyID: companyID,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(tokenLifetime)),
+		},
+	}
+	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString(secret)
+}
+
+func ParseToken(tokenString string) (*Claims, error) {
+	secret, err := jwtSecret()
+	if err != nil {
+		return nil, err
+	}
+
+	claims := &Claims{}
+	_, err = jwt.ParseWithClaims(tokenString, claims, func(*jwt.Token) (any, error) {
+		return secret, nil
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}), jwt.WithExpirationRequired())
+	if err != nil {
+		return nil, err
+	}
+	if claims.CompanyID == uuid.Nil {
+		return nil, errors.New("token has no company")
+	}
+	return claims, nil
+}
+
 func JWTAuthMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// hardcoded for dev/testing; real JWT validation isn't wired up yet
-		companyID, err := uuid.Parse(os.Getenv("TRIVIALIZE_COMPANY_ID"))
-
-		if err != nil {
-			log.Println(err)
-			http.Error(w, "Failed to parse company id", http.StatusInternalServerError)
+		tokenString, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+		if !ok || tokenString == "" {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
 			return
 		}
 
-		ctx := context.WithValue(r.Context(), CompanyIDKey, companyID)
+		claims, err := ParseToken(tokenString)
+		if err != nil {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+
+		ctx := context.WithValue(r.Context(), CompanyIDKey, claims.CompanyID)
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }

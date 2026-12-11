@@ -43,7 +43,6 @@ func setupRoutes() *chi.Mux {
 
 	// unauthed routes
 	r.Post("/api/login", routes.LoginUser)
-	r.Post("/api/users", routes.CreateUser)
 	r.Post("/api/auth/callbacks/{provider}", routes.AuthenticateSocialUser)
 
 	// Protected routes
@@ -121,6 +120,9 @@ func setupRoutes() *chi.Mux {
 
 func main() {
 	godotenv.Load()
+	if os.Getenv("JWT_SECRET") == "" {
+		log.Fatal("JWT_SECRET environment variable is not set")
+	}
 	database.Connect()
 
 	if err := os.MkdirAll(routes.UploadDir(), 0755); err != nil {

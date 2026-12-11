@@ -27,26 +27,6 @@ func CreateResponseUser(user models.User) User {
 	}
 }
 
-func CreateUser(w http.ResponseWriter, r *http.Request) {
-	var user models.User
-	if err := json.NewDecoder(r.Body).Decode(&user); err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
-		return
-	}
-
-	userService := services.NewUserService()
-	if err := userService.CreateUser(r.Context(), &user); err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
-		return
-	}
-
-	responseUser := CreateResponseUser(user)
-	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(responseUser)
-}
-
 func GetUsers(w http.ResponseWriter, r *http.Request) {
 	email := r.URL.Query().Get("email")
 	if len(email) == 0 {

@@ -8,9 +8,8 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"time"
 
-	"github.com/golang-jwt/jwt"
+	"github.com/smallbatch-apps/trivialize/backend/middleware"
 	"github.com/smallbatch-apps/trivialize/backend/models"
 	"github.com/smallbatch-apps/trivialize/backend/services"
 )
@@ -62,17 +61,9 @@ func LoginUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	token := jwt.NewWithClaims(jwt.SigningMethodHS256,
-		jwt.MapClaims{
-			"email":      data.Email,
-			"company_id": user.CompanyID,
-			"exp":        time.Now().Add(time.Hour * 24).Unix(),
-		})
-
-	tokenSecret := os.Getenv("JWT_SECRET")
-	tokenString, err := token.SignedString([]byte(tokenSecret))
-
+	tokenString, err := middleware.SignToken(user.Email, user.CompanyID)
 	if err != nil {
+		log.Println("Could not sign the token", err)
 		w.WriteHeader(http.StatusInternalServerError)
 		w.Write([]byte("Could not sign the token"))
 		return
@@ -180,16 +171,9 @@ func AuthenticateSocialUser(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	token := jwt.NewWithClaims(jwt.SigningMethodHS256,
-		jwt.MapClaims{
-			"email":      jwtDetails.Email,
-			"company_id": user.CompanyID,
-			"exp":        time.Now().Add(time.Hour * 24).Unix(),
-		})
-
-	tokenSecret := os.Getenv("JWT_SECRET")
-	tokenString, err := token.SignedString([]byte(tokenSecret))
+	tokenString, err := middleware.SignToken(user.Email, user.CompanyID)
 	if err != nil {
+		log.Println("Could not sign the token", err)
 		w.WriteHeader(http.StatusInternalServerError)
 		w.Write([]byte("Could not create account"))
 		return
