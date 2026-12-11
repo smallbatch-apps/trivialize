@@ -7,15 +7,15 @@ Deploying Trivialize to Railway at `app.trivialize.me`, leaving the apex `trivia
 - Railway project `trivialize` exists (workspace "Matt Burgess's Projects", environment `production`) and is linked to this repo. It has no resources yet.
 - Infrastructure is defined in `.railway/railway.ts` (Railway IaC; SDK installed via the root `package.json`). `railway config plan` reports 4 to add, 1 to change, 0 to destroy:
   - `postgres`: Railway Postgres 18
-  - `backend`: `/backend` via its Dockerfile, migrations run pre-deploy (`/app/migrate`), `uploads` volume at `/data`, healthcheck `/api`
+  - `backend`: `/backend` via its Dockerfile, migrations run pre-deploy (`/app/migrate`), `uploads` volume at `/data`, healthcheck `/api/health`
   - `frontend`: `/frontend` via Railpack, `npm start`, reaches the backend over private networking, healthcheck `/login`
 - All code is pushed to `main`, so services build as soon as they are created.
 
 ## Checklist
 
-- [ ] Get approval for the plan, then run `railway config plan` again and `railway config apply`
+- [x] Get approval for the plan, then run `railway config plan` again and `railway config apply`
 - [x] Choose the production admin email (`ADMIN_USER`)
-- [ ] Set the `preserve()`d secrets on `backend` without echoing them: `JWT_SECRET` (generated), `TRIVIALIZE_COMPANY_ID` (new UUID), `ADMIN_USER`, `ADMIN_PASS` (generated; readable in the Railway dashboard)
+- [x] Set the `preserve()`d secrets on `backend` without echoing them: `JWT_SECRET` (generated), `TRIVIALIZE_COMPANY_ID` (new UUID), `ADMIN_USER`, `ADMIN_PASS` (generated; readable in the Railway dashboard)
 - [ ] Confirm both services reach `SUCCESS` and the pre-deploy migration ran
 - [ ] Seed once: `railway ssh --service backend` and run `SEED_DATA=true /app/seed`
 - [ ] Add `app.trivialize.me` to `frontend` with the CLI or dashboard (IaC can't register custom domains), then add the DNS records at the registrar
