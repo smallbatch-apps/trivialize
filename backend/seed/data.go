@@ -24,11 +24,10 @@ var PredefinedTags = map[string]models.Tag{
 }
 
 type SeedQuestion struct {
-	Text      string
-	Type      models.QuestionType
-	Answers   []models.Answer
-	TagKeys   []string
-	Documents []models.Document
+	Text    string
+	Type    models.QuestionType
+	Answers []models.Answer
+	TagKeys []string
 }
 
 func GetQuestions() []SeedQuestion {
@@ -42,12 +41,6 @@ func GetQuestions() []SeedQuestion {
 				},
 			},
 			TagKeys: []string{"Television"},
-			Documents: []models.Document{
-				{
-					Title:    "The TARDIS - Doctor Who",
-					Location: "tardis-NKqRv8Exnz6Ja8qw5W6gguOfvhZ9zl.jpeg",
-				},
-			},
 		},
 		{
 			Text: "Which musical interval was banned in the 13th Century",
@@ -63,9 +56,6 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Smeagol", Points: 1},
 			},
 			TagKeys: []string{"Literature", "Film"},
-			Documents: []models.Document{
-				{Location: "gollum-r3FAAvS2Sqqynxm9I4Hra78XKqnpQC.jpeg", Title: "Image of Gollum"},
-			},
 		},
 		{
 			Text: "What was the model number of the Red Dress Cylon in the Battlestar Galactica remake?",
@@ -76,8 +66,7 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Number Five", Points: 0, Sort: 3},
 				{Text: "Patient Zero", Points: 0, Sort: 4},
 			},
-			TagKeys:   []string{"Television"},
-			Documents: []models.Document{{Location: "cylon-6-7CUMBk6QaRAKIonfEJUtjMd2mHKtU6.jpg", Title: "Tricia Helfer image"}},
+			TagKeys: []string{"Television"},
 		},
 		{
 			Text: "In the Fallout Universe what year did the bombs drop?",
@@ -88,8 +77,7 @@ func GetQuestions() []SeedQuestion {
 				{Text: "2044", Points: 0, Sort: 3},
 				{Text: "2077", Points: 1, Sort: 4},
 			},
-			TagKeys:   []string{"Gaming"},
-			Documents: []models.Document{{Location: "fallout-Hqx5jDRnesJqMohWmTm2ytYUuljej0.jpg", Title: "Fallout logo hero image"}},
+			TagKeys: []string{"Gaming"},
 		},
 		{
 			Text: "What year did the Suez Canal open?",
@@ -103,10 +91,9 @@ func GetQuestions() []SeedQuestion {
 			TagKeys: []string{"History"},
 		},
 		{
-			Text:      "What is the capital of Thailand?",
-			Answers:   []models.Answer{{Text: "Bangkok", Points: 1}},
-			TagKeys:   []string{"Geography", "Easy"},
-			Documents: []models.Document{{Location: "bangkok-Dn6dM4XV2VCIa1QvUs82OXt7Otnd2J.jpeg", Title: "Bangkok"}},
+			Text:    "What is the capital of Thailand?",
+			Answers: []models.Answer{{Text: "Bangkok", Points: 1}},
+			TagKeys: []string{"Geography", "Easy"},
 		},
 		{
 			Text:    "What is the most abundant metal in the human body?",
@@ -133,23 +120,11 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Ncuti Gatwa", Points: 0.5, Sort: 14},
 			},
 			TagKeys: []string{"Television"},
-			Documents: []models.Document{
-				{
-					Location: "doctor-whos-4S186or4xKAeZXuwAtj8SbEg3K2DZ0.jpg",
-					Title:    "Image of multiple Doctor Who Actors",
-				},
-			},
 		},
 		{
 			Text:    "Coffee chain Starbucks takes its name from a character in which classic novel?",
 			Answers: []models.Answer{{Text: "Moby Dick", Points: 1}},
 			TagKeys: []string{"Literature"},
-			Documents: []models.Document{
-				{
-					Location: "starbucks-QAFJnVs1HVSj7QGIFt1ZMh70TY6vfG.png",
-					Title:    "Starbucks logo",
-				},
-			},
 		},
 
 		{
@@ -164,8 +139,7 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Agility", Points: 0.5, Sort: 6},
 				{Text: "Luck", Points: 0.5, Sort: 7},
 			},
-			TagKeys:   []string{"Gaming"},
-			Documents: []models.Document{{Location: "vault-boy-q7qq0GSex0Xlcvf8lgiPSkUQv3cwSt.png", Title: "Vault boy"}},
+			TagKeys: []string{"Gaming"},
 		},
 		{
 			Text:    "Also known as the Demon Barber of Fleet Street this English musical character's victims were then baked into pies.",
@@ -202,9 +176,6 @@ func GetQuestions() []SeedQuestion {
 				{Text: "1992", Points: 0, Sort: 4},
 			},
 			TagKeys: []string{"History"},
-			Documents: []models.Document{
-				{Location: "chernobyl-BIYUUYt4eUv6UDPWiuvwCjf1hnsZWQ.jpeg", Title: "Chernobyl disaster"},
-			},
 		},
 		{
 			Text: "What is the capital of Brazil?",
@@ -216,24 +187,12 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Buenos Aires", Points: 0, Sort: 4},
 			},
 			TagKeys: []string{"Geography"},
-			Documents: []models.Document{
-				{
-					Location: "brazil-christ.webp",
-					Title:    "Brazil - Christ the Redeemer",
-				},
-			},
 		},
 		{
 			Text:    "This classic Brazilian statue is known as Christ the...?",
 			Type:    models.QuestionTypeSimple,
 			Answers: []models.Answer{{Text: "Redeemer", Points: 1}},
 			TagKeys: []string{"Geography"},
-			Documents: []models.Document{
-				{
-					Location: "brazil-christ.webp",
-					Title:    "Brazil - Christ the Redeemer",
-				},
-			},
 		},
 		{
 			Text:    "Who was the first woman to win a Nobel Prize?",
@@ -241,10 +200,9 @@ func GetQuestions() []SeedQuestion {
 			TagKeys: []string{"Science", "History"},
 		},
 		{
-			Text:      "Who wrote the Sherlock Holmes novels?",
-			Answers:   []models.Answer{{Text: "Sir Arthur Conan Doyle", Points: 1}},
-			TagKeys:   []string{"Literature"},
-			Documents: []models.Document{{Location: "sherlock-holmes-7GalWebDVywBaNSd9GP4066YThBVrC.jpeg", Title: "Sherlock Holmes"}},
+			Text:    "Who wrote the Sherlock Holmes novels?",
+			Answers: []models.Answer{{Text: "Sir Arthur Conan Doyle", Points: 1}},
+			TagKeys: []string{"Literature"},
 		},
 		{
 			Text:    "Who was the first president of the United States of America?",
@@ -269,11 +227,10 @@ func GetQuestions() []SeedQuestion {
 		},
 		{
 
-			Type:      models.QuestionTypeTrueFalse,
-			Text:      "True or False: The platypus is venomous.",
-			Answers:   []models.Answer{{Text: "True", Points: 1}},
-			TagKeys:   []string{"Nature"},
-			Documents: []models.Document{{Location: "platypus-wcmqQUg96I2HLpK1h601eMPi5VMm5p.jpeg", Title: "Image of platypus"}},
+			Type:    models.QuestionTypeTrueFalse,
+			Text:    "True or False: The platypus is venomous.",
+			Answers: []models.Answer{{Text: "True", Points: 1}},
+			TagKeys: []string{"Nature"},
 		},
 		{
 			Type: models.QuestionTypeMultipleCorrect,
@@ -284,8 +241,7 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Roy Batty", Points: 0.5},
 				{Text: "Zhora", Points: 0.5},
 			},
-			TagKeys:   []string{"Film"},
-			Documents: []models.Document{{Location: "c7c3c627-322f-41fc-a483-957428f79f5b/blade-runner-miJDutGsMKAfL5SiiwkPi5tbx5Q3P3.jpg", Title: "Blade Runner poster"}},
+			TagKeys: []string{"Film"},
 		},
 		{
 
@@ -294,10 +250,9 @@ func GetQuestions() []SeedQuestion {
 			TagKeys: []string{"Science", "Nature"},
 		},
 		{
-			Text:      "What’s the name of the possessed doll that starts killing in the Child’s Play series?",
-			Answers:   []models.Answer{{Text: "Chucky", Points: 1}},
-			TagKeys:   []string{"Film"},
-			Documents: []models.Document{{Location: "chucky-n4latqk1az50FKzkizsVvhJi7RXTN5.png", Title: "Chucky from Childs Play"}},
+			Text:    "What’s the name of the possessed doll that starts killing in the Child’s Play series?",
+			Answers: []models.Answer{{Text: "Chucky", Points: 1}},
+			TagKeys: []string{"Film"},
 		},
 		{
 			Text:    "What metal is the most electrically conductive?",
@@ -310,9 +265,8 @@ func GetQuestions() []SeedQuestion {
 			TagKeys: []string{"History", "Difficult"},
 		},
 		{
-			Text:      "How many universities are in the famed Ivy League?",
-			Answers:   []models.Answer{{Text: "8", Points: 1}},
-			Documents: []models.Document{{Location: "harvard.webp", Title: "Harvard campus"}},
+			Text:    "How many universities are in the famed Ivy League?",
+			Answers: []models.Answer{{Text: "8", Points: 1}},
 		},
 		{
 			Type: models.QuestionTypeMultipleCorrect,
@@ -327,8 +281,7 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Princeton", Points: 0.5},
 				{Text: "Pennsylvania", Points: 0.5},
 			},
-			TagKeys:   []string{"Difficult"},
-			Documents: []models.Document{{Location: "yale-J5ZonT8sVxLpENQZuBWpYmjm5uQaBg.jpeg", Title: "Harvard campus"}},
+			TagKeys: []string{"Difficult"},
 		},
 		{
 			Text:    "Which is the only planet named for a Greek instead of Roman God?",
@@ -346,21 +299,14 @@ func GetQuestions() []SeedQuestion {
 			TagKeys: []string{"Science", "Easy"},
 		},
 		{
-			Text:      "Rounded to the nearest whole number, what percentage of the solar system’s mass is the sun?",
-			Answers:   []models.Answer{{Text: "100%", Points: 1}},
-			TagKeys:   []string{"Science"},
-			Documents: []models.Document{{Location: "the-sun-1kPA05zisRZ0TjUNijT9NnqmXqAQZR.jpeg", Title: "Our sun"}},
+			Text:    "Rounded to the nearest whole number, what percentage of the solar system’s mass is the sun?",
+			Answers: []models.Answer{{Text: "100%", Points: 1}},
+			TagKeys: []string{"Science"},
 		},
 		{
 			Text:    "What were the first names of the Wright Brothers?",
 			Answers: []models.Answer{{Text: "Orville and Wilbur", Points: 1}},
 			TagKeys: []string{"History", "Science"},
-			Documents: []models.Document{
-				{
-					Location: "wright-brothers-xghJZnHNYC465XUqk6JilPxIMsO5S6.jpeg",
-					Title:    "Orville and Wilbur Wright",
-				},
-			},
 		},
 		{
 			Text:    "What is the best selling album of all time?",
@@ -398,7 +344,6 @@ func GetQuestions() []SeedQuestion {
 				{Text: "Armalite", Points: 1, Sort: 3},
 				{Text: "Armed Range", Points: 0, Sort: 4},
 			},
-			Documents: []models.Document{{Location: "ar15-M5oEVJDzVHnfJOpJCYD34fFm3B8mwj.jpeg", Title: "AR-15 image"}},
 		},
 		{
 			Type:    models.QuestionTypeMultipleCorrect,
@@ -436,12 +381,6 @@ func GetQuestions() []SeedQuestion {
 			Text:    "In the Harry Potter Universe, Hogwarts is in what country?",
 			Answers: []models.Answer{{Text: "Scotland", Points: 1}},
 			TagKeys: []string{"Film", "Literature"},
-			Documents: []models.Document{
-				{
-					Location: "hogwarts-la9w077RUP6nvtF5OX5p5NpYbj8ssz.jpeg",
-					Title:    "Hogwarts School of Witches and Wizardry",
-				},
-			},
 		},
 		{
 			Text:    "Samuel Langhorne Clemens was better known as which famous author?",

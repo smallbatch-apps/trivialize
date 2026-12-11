@@ -2,17 +2,21 @@ package main
 
 import (
 	"context"
+	"errors"
 	"log"
 	"os"
 	"strconv"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/joho/godotenv"
 	"github.com/smallbatch-apps/trivialize/backend/database"
 	"github.com/smallbatch-apps/trivialize/backend/models"
 	"github.com/smallbatch-apps/trivialize/backend/seed"
 	"github.com/smallbatch-apps/trivialize/backend/services"
 )
+
+const uniqueViolation = "23505"
 
 func main() {
 	ctx := context.Background()
@@ -44,7 +48,6 @@ func main() {
 	tagService := services.NewTagService()
 	questionService := services.NewQuestionService()
 	answerService := services.NewAnswerService()
-	documentService := services.NewDocumentService()
 	seriesService := services.NewSeriesService()
 	eventService := services.NewEventService()
 
@@ -53,7 +56,12 @@ func main() {
 		Name:        "Trivialize",
 	}
 	if err := companyService.CreateCompany(ctx, &company); err != nil {
-		log.Printf("Error creating company (may already exist): %v", err)
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == uniqueViolation {
+			log.Println("Company already exists, skipping seeding.")
+			return
+		}
+		log.Fatalf("Error creating company: %v", err)
 	}
 
 	user := models.User{
@@ -92,14 +100,6 @@ func main() {
 			answer.QuestionID = question.ID
 			if err := answerService.CreateAnswer(ctx, companyId, &answer); err != nil {
 				log.Printf("Error creating answer for question %s: %v", question.ID, err)
-			}
-		}
-
-		for _, d := range sq.Documents {
-			document := d
-			document.QuestionID = question.ID
-			if err := documentService.CreateDocument(ctx, companyId, &document); err != nil {
-				log.Printf("Error creating document for question %s: %v", question.ID, err)
 			}
 		}
 

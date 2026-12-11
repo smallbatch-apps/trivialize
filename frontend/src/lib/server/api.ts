@@ -1,4 +1,4 @@
-import { GO_BACKEND_URL } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import type {
   Question,
   Tag,
@@ -27,6 +27,10 @@ export class ApiError extends Error {
   }
 }
 
+export function backendUrl(path: string) {
+  return `${env.GO_BACKEND_URL}${path}`;
+}
+
 export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promise<T> {
   const { method = 'GET', body, token } = options;
   const headers: Record<string, string> = {
@@ -37,7 +41,7 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${GO_BACKEND_URL}/api/${path}`, {
+  const response = await fetch(backendUrl(`/api/${path}`), {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined
@@ -76,7 +80,7 @@ export async function login(email: string, password: string) {
 }
 
 export async function oauthCallback(provider: string, code: string) {
-  const response = await fetch(`${GO_BACKEND_URL}/api/auth/callbacks/${provider}`, {
+  const response = await fetch(backendUrl(`/api/auth/callbacks/${provider}`), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ code })
@@ -104,13 +108,7 @@ export async function getQuestion(token: string, id: string) {
   const payload = await apiFetch<{ question: Question }>(`questions/${id}`, {
     token
   });
-  const question = payload.question;
-  // resolve relative /uploads paths to absolute URLs
-  question.documents = question.documents?.map((doc) => ({
-    ...doc,
-    location: doc.location ? `${GO_BACKEND_URL}${doc.location}` : doc.location
-  }));
-  return question;
+  return payload.question;
 }
 
 export async function createQuestion(token: string, data: { text: string; type: number }) {
@@ -193,7 +191,7 @@ export async function uploadDocument(
   formData.append('file', file);
   if (title) formData.append('title', title);
 
-  const response = await fetch(`${GO_BACKEND_URL}/api/documents/upload`, {
+  const response = await fetch(backendUrl('/api/documents/upload'), {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
     body: formData
@@ -210,23 +208,15 @@ export async function uploadDocument(
     throw new ApiError(message, response.status);
   }
 
-  const document = (await response.json()) as Document;
-  return {
-    ...document,
-    location: document.location ? `${GO_BACKEND_URL}${document.location}` : document.location
-  };
+  return (await response.json()) as Document;
 }
 
 export async function updateDocumentTitle(token: string, id: string, title: string) {
-  const document = await apiFetch<Document>(`documents/${id}`, {
+  return apiFetch<Document>(`documents/${id}`, {
     method: 'PATCH',
     token,
     body: { title }
   });
-  return {
-    ...document,
-    location: document.location ? `${GO_BACKEND_URL}${document.location}` : document.location
-  };
 }
 
 export async function deleteDocument(token: string, id: string) {
