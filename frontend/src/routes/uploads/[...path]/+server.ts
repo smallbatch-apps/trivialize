@@ -21,7 +21,11 @@ function pick(source: Headers, names: string[]) {
   return picked;
 }
 
-export const GET: RequestHandler = async ({ params, request }) => {
+export const GET: RequestHandler = async ({ params, request, locals }) => {
+  if (!locals.user) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
   const response = await fetch(backendUrl(`/uploads/${params.path}`), {
     headers: pick(request.headers, FORWARDED_REQUEST_HEADERS)
   });

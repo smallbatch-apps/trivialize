@@ -9,5 +9,13 @@ export const variables = defineEnvVars({
       if (building) return '';
       throw new Error('GO_BACKEND_URL is required');
     }
+  },
+  JWT_SECRET: {
+    description: 'Secret shared with the Go backend for verifying session tokens',
+    schema: (value) => {
+      if (value) return value;
+      if (building) return '';
+      throw new Error('JWT_SECRET is required');
+    }
   }
 });

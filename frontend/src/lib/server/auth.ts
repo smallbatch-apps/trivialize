@@ -1,26 +1,10 @@
+import { JWT_SECRET } from '$app/env/private';
 import type { User } from '#lib/types.ts';
-
-type JwtPayload = {
-  email?: string;
-  company_id?: string;
-  exp?: number;
-};
-
-export function decodeJwt(token: string): JwtPayload | null {
-  try {
-    const [, payload] = token.split('.');
-    if (!payload) return null;
-    const json = Buffer.from(payload, 'base64url').toString('utf8');
-    return JSON.parse(json) as JwtPayload;
-  } catch {
-    return null;
-  }
-}
+import { verifyJwt } from '#lib/server/jwt.ts';
 
 export function userFromToken(token: string, name?: string | null): User | null {
-  const payload = decodeJwt(token);
-  if (!payload?.email || !payload.exp) return null;
-  if (payload.exp * 1000 <= Date.now()) return null;
+  const payload = verifyJwt(token, JWT_SECRET);
+  if (!payload?.email) return null;
 
   return {
     id: payload.email,

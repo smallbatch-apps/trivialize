@@ -29,9 +29,13 @@ export default defineRailway(() => {
     build: { builder: "RAILPACK", watchPatterns: ["/frontend/**"] },
     start: "npm start",
     healthcheck: "/login",
+    networking: {
+      customDomains: { "app.trivialize.me": { port: 8080 } },
+    },
     env: {
       GO_BACKEND_URL: "http://${{backend.RAILWAY_PRIVATE_DOMAIN}}:${{backend.PORT}}",
       BODY_SIZE_LIMIT: "16M",
+      JWT_SECRET: "${{backend.JWT_SECRET}}",
     },
   });
 

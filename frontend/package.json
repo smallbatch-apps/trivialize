@@ -8,7 +8,8 @@
     "build": "vite build",
     "start": "node build",
     "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --test 'src/**/*.test.ts'"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.0",
