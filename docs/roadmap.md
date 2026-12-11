@@ -6,6 +6,7 @@ Tracked migrations and enhancements. Each has its own doc with a detailed checkl
 
 - [PostgreSQL migration](postgres-migration.md) — replacing SQLite with a dockerised Postgres instance
 - [SvelteKit port](sveltekit-port.md) — replacement of the Next.js frontend
+- [Railway deployment](railway-deployment.md) — production hosting at `app.trivialize.me`
 
 ## Done
 
