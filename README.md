@@ -4,8 +4,8 @@ Trivialize application - a trivia/quiz management system.
 
 ## Project Structure
 
-- `trivialize-go/` - Go backend (CURRENT)
-- `frontend-sveltekit/` - SvelteKit frontend (CURRENT)
+- `backend/` - Go backend (CURRENT)
+- `frontend/` - SvelteKit frontend (CURRENT)
 
 ## Quick Start
 
@@ -15,7 +15,7 @@ Trivialize application - a trivia/quiz management system.
 - Node.js 18+
 - Docker (for the Postgres container)
 - Air (for Go hot reloading, optional): `go install github.com/cosmtrek/air@latest`
-- [sqlc](https://sqlc.dev/) (only needed if you change `trivialize-go/db/queries/` or
+- [sqlc](https://sqlc.dev/) (only needed if you change `backend/db/queries/` or
   `db/migrations/`): `brew install sqlc`
 
 ### One-command setup
@@ -23,7 +23,7 @@ Trivialize application - a trivia/quiz management system.
 From the repo root:
 
 ```bash
-cd trivialize-go && cp .env.example .env
+cd backend && cp .env.example .env
 # Edit .env with your values (at minimum: TRVIALIZE_COMPANY_ID, JWT_SECRET)
 cd ..
 
@@ -38,7 +38,7 @@ Backend runs on `http://localhost:8080`. Frontend runs on `http://localhost:3002
 
 ```bash
 make backend         # Go backend only
-make frontend-svelte  # SvelteKit frontend only
+make frontend  # SvelteKit frontend only
 ```
 
 ## Development Workflow
@@ -47,21 +47,21 @@ A root-level `Makefile` provides all common commands — run `make help` for the
 
 - `make dev` — start Postgres, backend, and SvelteKit frontend together
 - `make up-db` / `make down` / `make clean` — manage the Postgres container (`clean` wipes the volume)
-- `make migrate` — apply SQL migrations (`trivialize-go/db/migrations/`)
+- `make migrate` — apply SQL migrations (`backend/db/migrations/`)
 - `make generate` — regenerate sqlc query code after editing `db/queries/` or `db/migrations/`
 - `make seed` — seed the database
 - `make reset` / `make reset-and-seed` — drop and recreate the schema, optionally reseeding
 
 ## Environment Variables
 
-### Backend (`trivialize-go/.env`)
+### Backend (`backend/.env`)
 - `DATABASE_DSN` - Required: Postgres connection string
 - `TRVIALIZE_COMPANY_ID` - Required: UUID for your company
 - `JWT_SECRET` - Required: Secret for JWT signing
 - `ADMIN_USER` / `ADMIN_PASS` - Required for seeding
 - `GOOGLE_CLIENT_ID` / `GOOGLE_SECRET` / `GOOGLE_REDIRECT_URI` - Optional: For OAuth
 
-### Frontend (`frontend-sveltekit/.env`)
+### Frontend (`frontend/.env`)
 - `GO_BACKEND_URL` - Backend API base URL (default: `http://localhost:8080`)
 
 See `.env.example` files in each directory for full details.
@@ -70,6 +70,6 @@ See `.env.example` files in each directory for full details.
 
 - The backend uses a dockerised PostgreSQL instance (see `docker-compose.yml`), queried via
   [sqlc](https://sqlc.dev/)-generated code — not an ORM.
-- Schema lives in `trivialize-go/db/migrations/` (applied via `golang-migrate`), not an
+- Schema lives in `backend/db/migrations/` (applied via `golang-migrate`), not an
   auto-migrate step.
 - Migrations are handled via `make migrate` (not via HTTP endpoint).

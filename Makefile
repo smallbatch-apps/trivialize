@@ -1,4 +1,4 @@
-.PHONY: dev backend frontend-svelte dev-svelte up-db down clean ps migrate generate seed reset reset-and-seed migrate-and-seed help
+.PHONY: dev backend frontend up-db down clean ps migrate generate seed reset reset-and-seed migrate-and-seed help
 
 BACKEND_CMD := $(shell command -v air > /dev/null 2>&1 && echo "air" || echo "go run main.go")
 
@@ -19,31 +19,28 @@ ps: ## Show container status
 	docker compose ps
 
 dev: up-db ## Start Postgres, backend, and SvelteKit frontend
-	$(MAKE) -j2 backend frontend-svelte
+	$(MAKE) -j2 backend frontend
 
 backend: ## Start the Go backend
-	cd trivialize-go && $(BACKEND_CMD)
+	cd backend && $(BACKEND_CMD)
 
-frontend-svelte: ## Start the SvelteKit frontend
-	cd frontend-sveltekit && npm run dev
-
-dev-svelte: up-db ## Start Postgres, backend, and SvelteKit frontend
-	$(MAKE) -j2 backend frontend-svelte
+frontend: ## Start the SvelteKit frontend
+	cd frontend && npm run dev
 
 migrate: ## Run database migrations
-	$(MAKE) -C trivialize-go migrate
+	$(MAKE) -C backend migrate
 
 generate: ## Regenerate sqlc query code (requires the sqlc CLI)
-	$(MAKE) -C trivialize-go generate
+	$(MAKE) -C backend generate
 
 seed: ## Seed the database
-	$(MAKE) -C trivialize-go seed
+	$(MAKE) -C backend seed
 
 reset: ## Reset the database
-	$(MAKE) -C trivialize-go reset
+	$(MAKE) -C backend reset
 
 reset-and-seed: ## Reset the database and seed
-	$(MAKE) -C trivialize-go reset-and-seed
+	$(MAKE) -C backend reset-and-seed
 
 migrate-and-seed: ## Run migrations and seed
-	$(MAKE) -C trivialize-go migrate-and-seed
+	$(MAKE) -C backend migrate-and-seed

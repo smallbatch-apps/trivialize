@@ -14,11 +14,11 @@ Postgres runs in Docker; the API and frontend continue to run locally.
 - [x] Swap `gorm.io/driver/sqlite` for `gorm.io/driver/postgres` in `database/database.go`
 - [x] Read `DATABASE_DSN` from environment instead of hard-coded file path
 - [x] Remove SQLite dependencies from `go.mod` / `go.sum`
-- [x] Add `DATABASE_DSN` to `trivialize-go/.env.example`
-- [x] Update `trivialize-go/.env` with local DSN
+- [x] Add `DATABASE_DSN` to `backend/.env.example`
+- [x] Update `backend/.env` with local DSN
 
 ### Cleanup
-- [x] Delete `trivialize-go/database/api.db`
+- [x] Delete `backend/database/api.db`
 - [x] Update `CLAUDE.md` to reflect PostgreSQL as current database
 
 ### Verification

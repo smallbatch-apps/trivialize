@@ -8,7 +8,7 @@ A root-level Makefile provides all common commands:
 
 - `make dev` — start backend and SvelteKit frontend in parallel
 - `make backend` — start the Go backend only (uses Air for hot-reload if available)
-- `make frontend-svelte` — start the SvelteKit frontend only
+- `make frontend` — start the SvelteKit frontend only
 - `make migrate` — run database migrations
 - `make seed` — seed the database
 - `make reset` — reset the database
@@ -16,8 +16,8 @@ A root-level Makefile provides all common commands:
 - `make migrate-and-seed` — migrate and seed in one step
 
 ## Active Directories
-- `trivialize-go/` - Active Go backend (CURRENT)
-- `frontend-sveltekit/` - Active SvelteKit frontend (CURRENT)
+- `backend/` - Active Go backend (CURRENT)
+- `frontend/` - Active SvelteKit frontend (CURRENT)
 
 ## Tech Stacks
 
@@ -33,7 +33,7 @@ A root-level Makefile provides all common commands:
 
 Application is near exclusively REST.
 
-The database connection is configured via `DATABASE_DSN` in `trivialize-go/.env`.
+The database connection is configured via `DATABASE_DSN` in `backend/.env`.
 
 ## Significant future changes
 

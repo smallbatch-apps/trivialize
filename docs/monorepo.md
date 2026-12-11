@@ -1,6 +1,6 @@
 # Monorepo
 
-Consolidating `trivialize-go` and `frontend-sveltekit` into a single unified repository
+Consolidating the Go backend and SvelteKit frontend into a single unified repository
 (`smallbatch-apps/trivialize`). The old `trivialize-go` and `trivialize-next` repos keep their
 history; the monorepo starts fresh.
 
@@ -12,7 +12,7 @@ would unify dependency management, CI, and tooling.
 ## Checklist
 
 - [x] Choose monorepo tooling (Turborepo, Nx, plain workspaces, or none) — none; root Makefile
-- [x] Decide on directory structure (`apps/api`, `apps/web`, `packages/` etc.) — kept `trivialize-go/` and `frontend-sveltekit/`
+- [x] Decide on directory structure (`apps/api`, `apps/web`, `packages/` etc.) — `backend/` and `frontend/`
 - [x] Migrate backend and frontend into new structure
 - [x] Update `Makefile` targets to reflect new paths
 - [x] Update `CLAUDE.md`
