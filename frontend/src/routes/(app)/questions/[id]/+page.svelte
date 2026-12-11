@@ -1,13 +1,13 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import QuestionText from '$lib/components/questions/QuestionText.svelte';
-  import AnswerForm from '$lib/components/answers/AnswerForm.svelte';
-  import AnswerList from '$lib/components/answers/AnswerList.svelte';
-  import TagInput from '$lib/components/questions/TagInput.svelte';
-  import DocumentList from '$lib/components/documents/DocumentList.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import QuestionText from '#lib/components/questions/QuestionText.svelte';
+  import AnswerForm from '#lib/components/answers/AnswerForm.svelte';
+  import AnswerList from '#lib/components/answers/AnswerList.svelte';
+  import TagInput from '#lib/components/questions/TagInput.svelte';
+  import DocumentList from '#lib/components/documents/DocumentList.svelte';
   import type { PageData } from './$types';
   import { enhance } from '$app/forms';
-  import { TYPE_LABELS, TYPE_ICONS } from '$lib/question-types';
+  import { TYPE_LABELS, TYPE_ICONS } from '#lib/question-types.ts';
 
   interface Props { data: PageData; }
   let { data }: Props = $props();

@@ -21,7 +21,7 @@ Runs on **http://localhost:3002**
 
 ## Stack
 
-- SvelteKit 2 + Svelte 5
+- SvelteKit 3 + Svelte 5
 - Tailwind CSS 4
 - Server-side data loading (`+page.server.ts`)
 - JWT auth via httpOnly cookie (mirrors Next.js proxy pattern, but server-native)

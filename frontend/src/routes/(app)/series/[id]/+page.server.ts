@@ -1,4 +1,4 @@
-import { updateSeries, deleteSeries, createEvent, deleteEvent, ApiError } from '$lib/server/api';
+import { updateSeries, deleteSeries, createEvent, deleteEvent, ApiError } from '#lib/server/api.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 

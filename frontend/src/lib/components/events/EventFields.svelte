@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import { enhance } from '$app/forms';
   import { tick } from 'svelte';
-  import { EVENT_STATUS_LABELS } from '$lib/types';
-  import { toDatetimeLocalValue, formatEventTime } from '$lib/datetime';
-  import type { Event } from '$lib/types';
+  import { EVENT_STATUS_LABELS } from '#lib/types.ts';
+  import { toDatetimeLocalValue, formatEventTime } from '#lib/datetime.ts';
+  import type { Event } from '#lib/types.ts';
 
   interface Props {
     event: Event;

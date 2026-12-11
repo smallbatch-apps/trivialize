@@ -1,6 +1,7 @@
+import { dev } from '$app/env';
 import { fail, redirect } from '@sveltejs/kit';
-import { login, ApiError } from '$lib/server/api';
-import { TOKEN_COOKIE, TOKEN_MAX_AGE } from '$lib/server/auth';
+import { login, ApiError } from '#lib/server/api.ts';
+import { TOKEN_COOKIE, TOKEN_MAX_AGE } from '#lib/server/auth.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -33,14 +34,14 @@ export const actions: Actions = {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: !dev,
       maxAge: TOKEN_MAX_AGE
     });
     cookies.set('user_name', result.name, {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: !dev,
       maxAge: TOKEN_MAX_AGE
     });
     throw redirect(303, '/questions');

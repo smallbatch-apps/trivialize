@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { SLIDE_TYPE_LABELS } from '$lib/types';
-  import type { Slide } from '$lib/types';
+  import { SLIDE_TYPE_LABELS } from '#lib/types.ts';
+  import type { Slide } from '#lib/types.ts';
 
   interface Props {
     slides: Slide[];

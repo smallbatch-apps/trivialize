@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import TagChip from '$lib/components/ui/TagChip.svelte';
-  import { TYPE_LABELS } from '$lib/question-types';
-  import type { Round, Question } from '$lib/types';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import TagChip from '#lib/components/ui/TagChip.svelte';
+  import { TYPE_LABELS } from '#lib/question-types.ts';
+  import type { Round, Question } from '#lib/types.ts';
 
   interface Props {
     round: Round;

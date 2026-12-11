@@ -1,11 +1,11 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import FilterRail from '$lib/components/questions/FilterRail.svelte';
-  import QuestionToolbar from '$lib/components/questions/QuestionToolbar.svelte';
-  import QuestionList from '$lib/components/questions/QuestionList.svelte';
-  import DetailPanel from '$lib/components/ui/DetailPanel.svelte';
-  import NewQuestionModal from '$lib/components/questions/NewQuestionModal.svelte';
-  import { questionFilters, questionsData, tagsData } from '$lib/shared/questions.svelte';
+  import FilterRail from '#lib/components/questions/FilterRail.svelte';
+  import QuestionToolbar from '#lib/components/questions/QuestionToolbar.svelte';
+  import QuestionList from '#lib/components/questions/QuestionList.svelte';
+  import DetailPanel from '#lib/components/ui/DetailPanel.svelte';
+  import NewQuestionModal from '#lib/components/questions/NewQuestionModal.svelte';
+  import { questionFilters, questionsData, tagsData } from '#lib/shared/questions.svelte.ts';
   import type { LayoutData } from './$types';
 
   interface Props {

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Question, Tag } from '$lib/types';
-  import { QUESTION_TYPE_LABELS } from '$lib/types';
-  import TagChip from '$lib/components/ui/TagChip.svelte';
+  import type { Question, Tag } from '#lib/types.ts';
+  import { QUESTION_TYPE_LABELS } from '#lib/types.ts';
+  import TagChip from '#lib/components/ui/TagChip.svelte';
 
   interface Props {
     question: Question | null;

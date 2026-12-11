@@ -1,6 +1,7 @@
+import { dev } from '$app/env';
 import { redirect } from '@sveltejs/kit';
-import { oauthCallback } from '$lib/server/api';
-import { TOKEN_COOKIE, TOKEN_MAX_AGE } from '$lib/server/auth';
+import { oauthCallback } from '#lib/server/api.ts';
+import { TOKEN_COOKIE, TOKEN_MAX_AGE } from '#lib/server/auth.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, cookies, params }) => {
@@ -15,7 +16,7 @@ export const GET: RequestHandler = async ({ url, cookies, params }) => {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: !dev,
       maxAge: TOKEN_MAX_AGE
     });
   } catch {

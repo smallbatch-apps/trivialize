@@ -1,5 +1,5 @@
 import { SvelteSet } from 'svelte/reactivity';
-import type { Question, Tag } from '$lib/types';
+import type { Question, Tag } from '#lib/types.ts';
 
 // plain data + mutators only; $derived can't be exported from a module
 export const newQuestionModal = $state({ open: false });

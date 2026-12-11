@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { GO_BACKEND_URL } from '$app/env/private';
 import type {
   Question,
   Tag,
@@ -10,7 +10,7 @@ import type {
   QuestionUsage,
   Deck,
   Slide
-} from '$lib/types';
+} from '#lib/types.ts';
 
 type ApiOptions = {
   method?: string;
@@ -28,7 +28,7 @@ export class ApiError extends Error {
 }
 
 export function backendUrl(path: string) {
-  return `${env.GO_BACKEND_URL}${path}`;
+  return `${GO_BACKEND_URL}${path}`;
 }
 
 export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promise<T> {

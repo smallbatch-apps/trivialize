@@ -1,10 +1,10 @@
 <script lang="ts">
-  import RoundRow from '$lib/components/rounds/RoundRow.svelte';
+  import RoundRow from '#lib/components/rounds/RoundRow.svelte';
   import { enhance } from '$app/forms';
   import { tick } from 'svelte';
   import { flip } from 'svelte/animate';
   import { SvelteMap } from 'svelte/reactivity';
-  import type { Round, Tag } from '$lib/types';
+  import type { Round, Tag } from '#lib/types.ts';
 
   interface Props {
     rounds: Round[];

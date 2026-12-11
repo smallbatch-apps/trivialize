@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
 </script>
 
 <div class="grid place-items-center h-full p-7">

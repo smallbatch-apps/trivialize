@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import SlideLayoutPanel from '$lib/components/slides/SlideLayoutPanel.svelte';
-  import SlideContent from '$lib/components/slides/SlideContent.svelte';
-  import type { Slide, Document } from '$lib/types';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import SlideLayoutPanel from '#lib/components/slides/SlideLayoutPanel.svelte';
+  import SlideContent from '#lib/components/slides/SlideContent.svelte';
+  import type { Slide, Document } from '#lib/types.ts';
 
   interface Props {
     slide: Slide | null;

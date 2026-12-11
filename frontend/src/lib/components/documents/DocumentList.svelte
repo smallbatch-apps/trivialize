@@ -1,8 +1,8 @@
 <script lang="ts">
-  import DocumentRow from '$lib/components/documents/DocumentRow.svelte';
-  import ImageLightbox from '$lib/components/documents/ImageLightbox.svelte';
+  import DocumentRow from '#lib/components/documents/DocumentRow.svelte';
+  import ImageLightbox from '#lib/components/documents/ImageLightbox.svelte';
   import { enhance } from '$app/forms';
-  import type { Document } from '$lib/types';
+  import type { Document } from '#lib/types.ts';
 
   interface Props {
     documents: Document[];

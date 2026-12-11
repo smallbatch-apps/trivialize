@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Logo from '$lib/components/ui/Logo.svelte';
-  import type { User } from '$lib/types';
+  import Logo from '#lib/components/ui/Logo.svelte';
+  import type { User } from '#lib/types.ts';
 
   interface Props {
     user: User;

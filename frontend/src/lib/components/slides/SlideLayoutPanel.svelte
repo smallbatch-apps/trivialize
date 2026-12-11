@@ -1,9 +1,9 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import { enhance } from '$app/forms';
-  import { isImageDocument } from '$lib/utils/documents';
-  import type { Slide, Document } from '$lib/types';
+  import { isImageDocument } from '#lib/utils/documents.ts';
+  import type { Slide, Document } from '#lib/types.ts';
 
   interface Props {
     slide: Slide;

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import SlideRail from '$lib/components/slides/SlideRail.svelte';
-  import SlideCanvas from '$lib/components/slides/SlideCanvas.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import SlideRail from '#lib/components/slides/SlideRail.svelte';
+  import SlideCanvas from '#lib/components/slides/SlideCanvas.svelte';
   import { enhance } from '$app/forms';
   import type { PageData, ActionData } from './$types';
 

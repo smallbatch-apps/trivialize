@@ -1,19 +1,19 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import TagChip from '$lib/components/ui/TagChip.svelte';
-  import TypeBadge from '$lib/components/questions/TypeBadge.svelte';
-  import { questionsData, tagsData, questionFilters, toggleTagFilter, clearAllFilters } from '$lib/shared/questions.svelte';
-  import { filterQuestions, anyFilterActive } from '$lib/shared/question-filters';
-  import type { Question, Tag } from '$lib/types';
-  import { navigating, page } from '$app/stores';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import TagChip from '#lib/components/ui/TagChip.svelte';
+  import TypeBadge from '#lib/components/questions/TypeBadge.svelte';
+  import { questionsData, tagsData, questionFilters, toggleTagFilter, clearAllFilters } from '#lib/shared/questions.svelte.ts';
+  import { filterQuestions, anyFilterActive } from '#lib/shared/question-filters.ts';
+  import type { Question, Tag } from '#lib/types.ts';
+  import { navigating, page } from '$app/state';
   import { goto } from '$app/navigation';
 
   const filtered = $derived.by(() => filterQuestions(questionsData.questions));
 
   // Optimistic: highlight the row we're navigating TO before the load completes
-  const activeId = $derived($navigating?.to?.params?.id ?? $page.params.id ?? null);
+  const activeId = $derived(navigating.to?.params?.id ?? page.params.id ?? null);
 
-  // tracks filtered too — invalidateAll can add the row after activeId is already set
+  // tracks filtered too — refreshAll can add the row after activeId is already set
   $effect(() => {
     if (!activeId || filtered.length === 0) return;
     document.querySelector(`[data-id="${activeId}"]`)?.scrollIntoView({ block: 'nearest' });

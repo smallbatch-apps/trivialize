@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import { enhance } from '$app/forms';
-  import { SERIES_STATUS_LABELS } from '$lib/types';
+  import { SERIES_STATUS_LABELS } from '#lib/types.ts';
 
   let name = $state('');
   let description = $state('');

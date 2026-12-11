@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { backendUrl } from '$lib/server/api';
+import { backendUrl } from '#lib/server/api.ts';
 
 const FORWARDED_REQUEST_HEADERS = ['range', 'if-none-match', 'if-modified-since'];
 const FORWARDED_RESPONSE_HEADERS = [

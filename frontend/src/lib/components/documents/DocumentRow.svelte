@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import { enhance } from '$app/forms';
-  import { isImageDocument } from '$lib/utils/documents';
-  import type { Document } from '$lib/types';
+  import { isImageDocument } from '#lib/utils/documents.ts';
+  import type { Document } from '#lib/types.ts';
 
   interface Props {
     document: Document;

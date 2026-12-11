@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import EventFields from '$lib/components/events/EventFields.svelte';
-  import RoundList from '$lib/components/rounds/RoundList.svelte';
-  import RoundForm from '$lib/components/rounds/RoundForm.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import EventFields from '#lib/components/events/EventFields.svelte';
+  import RoundList from '#lib/components/rounds/RoundList.svelte';
+  import RoundForm from '#lib/components/rounds/RoundForm.svelte';
   import type { PageData } from './$types';
 
   interface Props {

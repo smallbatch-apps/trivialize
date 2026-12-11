@@ -1,9 +1,9 @@
 <script lang="ts">
-  import TagChip from '$lib/components/ui/TagChip.svelte';
+  import TagChip from '#lib/components/ui/TagChip.svelte';
   import { enhance } from '$app/forms';
   import { SvelteSet } from 'svelte/reactivity';
   import { tick } from 'svelte';
-  import type { Tag } from '$lib/types';
+  import type { Tag } from '#lib/types.ts';
 
   interface Props {
     roundId: string;

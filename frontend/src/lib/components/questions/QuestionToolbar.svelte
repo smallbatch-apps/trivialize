@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import { questionFilters, newQuestionModal } from '$lib/shared/questions.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import { questionFilters, newQuestionModal } from '#lib/shared/questions.svelte.ts';
 </script>
 
 <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-line flex-none">

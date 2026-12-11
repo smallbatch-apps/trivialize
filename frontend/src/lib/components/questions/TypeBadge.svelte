@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import { TYPE_LABELS, TYPE_ICONS } from '$lib/question-types';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import { TYPE_LABELS, TYPE_ICONS } from '#lib/question-types.ts';
 
   interface Props {
     type: number;

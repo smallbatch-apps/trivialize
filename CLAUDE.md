@@ -22,7 +22,7 @@ A root-level Makefile provides all common commands:
 ## Tech Stacks
 
 ### Frontend
-* SvelteKit (Svelte 5)
+* SvelteKit 3 (Svelte 5)
 * Tailwind CSS 4
 
 ### Backend 

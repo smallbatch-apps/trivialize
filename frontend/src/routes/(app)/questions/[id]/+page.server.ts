@@ -10,7 +10,7 @@ import {
   updateDocumentTitle,
   deleteDocument,
   ApiError
-} from '$lib/server/api';
+} from '#lib/server/api.ts';
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Modal from '$lib/components/ui/Modal.svelte';
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import { TYPE_LABELS, TYPE_ICONS } from '$lib/question-types';
-  import { newQuestionModal } from '$lib/shared/questions.svelte';
+  import Modal from '#lib/components/ui/Modal.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import { TYPE_LABELS, TYPE_ICONS } from '#lib/question-types.ts';
+  import { newQuestionModal } from '#lib/shared/questions.svelte.ts';
   import { enhance } from '$app/forms';
   import { goto } from '$app/navigation';
 
@@ -30,8 +30,8 @@
         }
         if (result.type === 'redirect') {
           newQuestionModal.open = false;
-          // invalidateAll so the list picks up the new question too
-          await goto(result.location, { invalidateAll: true });
+          // refreshAll so the list picks up the new question too
+          await goto(result.location, { refreshAll: true });
         }
       };
     }}

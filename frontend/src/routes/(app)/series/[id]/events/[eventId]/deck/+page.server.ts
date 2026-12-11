@@ -1,7 +1,7 @@
-import { getDeck, generateDeck, deleteDeckSlides, updateSlideLayout, getQuestion, ApiError } from '$lib/server/api';
+import { getDeck, generateDeck, deleteDeckSlides, updateSlideLayout, getQuestion, ApiError } from '#lib/server/api.ts';
 import { error, fail } from '@sveltejs/kit';
-import { NIL_UUID } from '$lib/types';
-import type { Document } from '$lib/types';
+import { NIL_UUID } from '#lib/types.ts';
+import type { Document } from '#lib/types.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, parent, locals }) => {

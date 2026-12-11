@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import { enhance } from '$app/forms';
   import { tick } from 'svelte';
-  import { SERIES_STATUS_LABELS } from '$lib/types';
-  import { seriesStatusClass } from '$lib/status';
-  import type { Series } from '$lib/types';
+  import { SERIES_STATUS_LABELS } from '#lib/types.ts';
+  import { seriesStatusClass } from '#lib/status.ts';
+  import type { Series } from '#lib/types.ts';
 
   interface Props {
     series: Series;

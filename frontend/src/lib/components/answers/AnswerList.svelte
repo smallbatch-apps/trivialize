@@ -1,10 +1,10 @@
 <script lang="ts">
-  import AnswerRow from '$lib/components/answers/AnswerRow.svelte';
+  import AnswerRow from '#lib/components/answers/AnswerRow.svelte';
   import { enhance } from '$app/forms';
   import { tick } from 'svelte';
   import { flip } from 'svelte/animate';
   import { SvelteMap } from 'svelte/reactivity';
-  import type { Answer } from '$lib/types';
+  import type { Answer } from '#lib/types.ts';
 
   interface Props {
     answers: Answer[];

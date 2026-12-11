@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { createQuestion, ApiError } from '$lib/server/api';
+import { createQuestion, ApiError } from '#lib/server/api.ts';
 import type { Actions } from './$types';
 
 export const actions: Actions = {

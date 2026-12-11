@@ -1,4 +1,4 @@
-import type { Question } from '$lib/types';
+import type { Question } from '#lib/types.ts';
 import { questionFilters } from './questions.svelte';
 
 // pure functions, not $derived — call from within the caller's own $derived

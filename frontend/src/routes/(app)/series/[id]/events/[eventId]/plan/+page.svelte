@@ -1,11 +1,11 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import QuestionBank from '$lib/components/planner/QuestionBank.svelte';
-  import PlannerRoundColumn from '$lib/components/planner/PlannerRoundColumn.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import QuestionBank from '#lib/components/planner/QuestionBank.svelte';
+  import PlannerRoundColumn from '#lib/components/planner/PlannerRoundColumn.svelte';
   import { enhance } from '$app/forms';
   import { tick } from 'svelte';
   import { SvelteMap } from 'svelte/reactivity';
-  import type { Question } from '$lib/types';
+  import type { Question } from '#lib/types.ts';
   import type { PageData } from './$types';
 
   interface Props {

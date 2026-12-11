@@ -1,4 +1,4 @@
-import { listSeries } from '$lib/server/api';
+import { listSeries } from '#lib/server/api.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals }) => {

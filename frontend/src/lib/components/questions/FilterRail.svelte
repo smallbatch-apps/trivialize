@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import TagChip from '$lib/components/ui/TagChip.svelte';
-  import { TYPE_LABELS, TYPE_ICONS } from '$lib/question-types';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import TagChip from '#lib/components/ui/TagChip.svelte';
+  import { TYPE_LABELS, TYPE_ICONS } from '#lib/question-types.ts';
   import {
     questionFilters,
     questionsData,
@@ -9,8 +9,8 @@
     toggleTypeFilter,
     toggleTagFilter,
     clearAllFilters
-  } from '$lib/shared/questions.svelte';
-  import { anyFilterActive } from '$lib/shared/question-filters';
+  } from '#lib/shared/questions.svelte.ts';
+  import { anyFilterActive } from '#lib/shared/question-filters.ts';
 
   const typeCount = (t: number) => questionsData.questions.filter((q) => q.type === t).length;
   const tagCount = (id: string) =>

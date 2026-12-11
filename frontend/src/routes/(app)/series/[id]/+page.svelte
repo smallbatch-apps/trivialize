@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import SeriesFields from '$lib/components/series/SeriesFields.svelte';
-  import EventRow from '$lib/components/events/EventRow.svelte';
-  import EventForm from '$lib/components/events/EventForm.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import SeriesFields from '#lib/components/series/SeriesFields.svelte';
+  import EventRow from '#lib/components/events/EventRow.svelte';
+  import EventForm from '#lib/components/events/EventForm.svelte';
   import { enhance } from '$app/forms';
-  import { EVENT_STATUS_LABELS } from '$lib/types';
+  import { EVENT_STATUS_LABELS } from '#lib/types.ts';
   import type { PageData } from './$types';
 
   interface Props {

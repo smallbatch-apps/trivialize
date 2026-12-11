@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import SeriesCard from '$lib/components/series/SeriesCard.svelte';
-  import SeriesForm from '$lib/components/series/SeriesForm.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import SeriesCard from '#lib/components/series/SeriesCard.svelte';
+  import SeriesForm from '#lib/components/series/SeriesForm.svelte';
   import type { PageData } from './$types';
 
   interface Props {

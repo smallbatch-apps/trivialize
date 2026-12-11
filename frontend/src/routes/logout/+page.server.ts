@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { TOKEN_COOKIE } from '$lib/server/auth';
+import { TOKEN_COOKIE } from '#lib/server/auth.ts';
 import type { Actions } from './$types';
 
 // form action, not +server.ts — a plain form POST prefers text/html

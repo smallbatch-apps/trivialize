@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { page } from '$app/stores';
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import { page } from '$app/state';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import type { LayoutData } from './$types';
   import type { Snippet } from 'svelte';
 
@@ -47,7 +47,7 @@
       <a
         href="/questions"
         class="flex items-center gap-2 h-9 px-3.5 rounded-full font-semibold text-sm border transition-all
-          {$page.url.pathname.startsWith('/questions')
+          {page.url.pathname.startsWith('/questions')
             ? 'text-accent-deep bg-accent-soft border-accent-line'
             : 'text-ink-soft border-transparent hover:text-ink hover:bg-paper-2'}"
       >
@@ -57,7 +57,7 @@
       <a
         href="/series"
         class="flex items-center gap-2 h-9 px-3.5 rounded-full font-semibold text-sm border transition-all
-          {$page.url.pathname.startsWith('/series')
+          {page.url.pathname.startsWith('/series')
             ? 'text-accent-deep bg-accent-soft border-accent-line'
             : 'text-ink-soft border-transparent hover:text-ink hover:bg-paper-2'}"
       >

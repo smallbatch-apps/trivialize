@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import { enhance } from '$app/forms';
   import { tick } from 'svelte';
-  import type { Question } from '$lib/types';
+  import type { Question } from '#lib/types.ts';
 
   interface Props {
     question: Question;

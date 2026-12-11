@@ -1,4 +1,4 @@
-import type { Document } from '$lib/types';
+import type { Document } from '#lib/types.ts';
 
 const IMAGE_EXT = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
 

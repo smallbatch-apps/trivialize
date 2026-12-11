@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import TagChip from '$lib/components/ui/TagChip.svelte';
-  import { TYPE_LABELS } from '$lib/question-types';
-  import { formatRelativeTime } from '$lib/datetime';
-  import type { Question, Tag } from '$lib/types';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import TagChip from '#lib/components/ui/TagChip.svelte';
+  import { TYPE_LABELS } from '#lib/question-types.ts';
+  import { formatRelativeTime } from '#lib/datetime.ts';
+  import type { Question, Tag } from '#lib/types.ts';
 
   interface Props {
     questions: Question[];

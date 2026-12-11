@@ -1,5 +1,5 @@
-import type { Handle } from '@sveltejs/kit';
-import { TOKEN_COOKIE, userFromToken } from '$lib/server/auth';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { TOKEN_COOKIE, userFromToken } from '#lib/server/auth.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
   const token = event.cookies.get(TOKEN_COOKIE) ?? null;

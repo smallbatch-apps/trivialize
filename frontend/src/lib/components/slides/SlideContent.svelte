@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import { SLIDE_TYPE_ROUND_TITLE, SLIDE_TYPE_ANSWER } from '$lib/types';
-  import type { Slide, Document } from '$lib/types';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import { SLIDE_TYPE_ROUND_TITLE, SLIDE_TYPE_ANSWER } from '#lib/types.ts';
+  import type { Slide, Document } from '#lib/types.ts';
 
   interface Props {
     slide: Slide;

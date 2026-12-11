@@ -1,4 +1,4 @@
-import { createSeries, ApiError } from '$lib/server/api';
+import { createSeries, ApiError } from '#lib/server/api.ts';
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 

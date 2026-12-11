@@ -1,4 +1,4 @@
-import { getQuestions, getTags } from '$lib/server/api';
+import { getQuestions, getTags } from '#lib/server/api.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals }) => {

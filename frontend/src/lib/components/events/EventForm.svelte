@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
   import { enhance } from '$app/forms';
-  import { EVENT_STATUS_LABELS } from '$lib/types';
+  import { EVENT_STATUS_LABELS } from '#lib/types.ts';
 
   interface Props {
     seriesId: string;

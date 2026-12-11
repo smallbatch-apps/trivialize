@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Icon from '$lib/components/ui/Icon.svelte';
-  import TagChip from '$lib/components/ui/TagChip.svelte';
-  import RoundTagInput from '$lib/components/rounds/RoundTagInput.svelte';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import TagChip from '#lib/components/ui/TagChip.svelte';
+  import RoundTagInput from '#lib/components/rounds/RoundTagInput.svelte';
   import { enhance } from '$app/forms';
-  import type { Round, Tag } from '$lib/types';
+  import type { Round, Tag } from '#lib/types.ts';
 
   interface Props {
     round: Round;
