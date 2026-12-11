@@ -7,7 +7,7 @@ export default defineRailway(() => {
 
   const backend = service("backend", {
     source: github(REPO, { branch: "main", rootDirectory: "/backend" }),
-    build: { builder: "DOCKERFILE", watchPatterns: ["/backend/**"] },
+    build: { watchPatterns: ["/backend/**"] },
     preDeploy: "/app/migrate",
     healthcheck: "/api/health",
     env: {
