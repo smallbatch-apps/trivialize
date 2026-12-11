@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "WebFetch(domain:docs.fontawesome.com)",
+      "mcp__svelte__svelte-autofixer",
+      "mcp__svelte__list-sections",
+      "mcp__svelte__get-documentation",
+      "Read(//Users/mattburgess/.claude/**)",
+      "Bash(xargs -I{} sh -c 'echo \"== {} ==\"; cat {}')",
+      "mcp__jcodemunch__jcodemunch_guide",
+      "mcp__jcodemunch__list_repos",
+      "mcp__jcodemunch__index_folder",
+      "mcp__jcodemunch__get_repo_outline",
+      "mcp__jcodemunch__get_file_tree",
+      "mcp__jcodemunch__find_importers",
+      "Bash(go build *)",
+      "Bash(sqlc generate *)",
+      "Bash(docker compose exec *)"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS documents;
+DROP TABLE IF EXISTS answers;
+DROP TABLE IF EXISTS questions;

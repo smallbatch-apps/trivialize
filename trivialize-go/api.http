@@ -1,0 +1,150 @@
+### Trivialize API - HTTP Requests
+### Use REST Client extension in VS Code to run these requests
+### https://marketplace.visualstudio.com/items?itemName=humao.rest-client
+
+@baseUrl = http://localhost:3000
+@token = 
+@questionId = 
+@seriesId = 
+@eventId = 
+
+### Authentication Workflow:
+### 1. Run the login request below - the token will be automatically extracted and stored
+### 2. All subsequent requests will automatically use that token
+### Note: The token is extracted from the login response using a response handler
+
+### Note: Currently JWT validation is disabled in middleware (for development)
+### But tokens are still generated and can be used for testing
+
+### 1. Login - Get JWT Token
+# @name login
+# Use the email/password of a user that exists in the database
+# Option 1: Use dotenv values (if you seeded with ADMIN_USER/ADMIN_PASS)
+# Option 2: Replace with any user's email/password
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "{{$dotenv ADMIN_USER}}",
+  "password": "{{$dotenv ADMIN_PASS}}"
+}
+
+### Extract token from login response (runs automatically after login)
+# This extracts the token from the JSON response and stores it in @token
+> {%
+  if (response.status === 200) {
+    client.global.set("token", response.body.token);
+  }
+%}
+
+### 1b. Create User (Public - no auth needed)
+# Create a new user account (alternative to seeding)
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "user@example.com",
+  "password": "password123",
+  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+}
+
+### 2. Get Questions (Protected - requires auth)
+GET {{baseUrl}}/api/questions
+Authorization: Bearer {{token}}
+
+### 3. Get Question by ID
+GET {{baseUrl}}/api/questions/{{questionId}}
+Authorization: Bearer {{token}}
+
+### 4. Create Question
+# @name createQuestion
+POST {{baseUrl}}/api/questions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "What is the capital of France?",
+  "type": 1,
+  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+}
+
+> {%
+  if (response.status === 200 || response.status === 201) {
+    client.global.set("questionId", response.body.id);
+  }
+%}
+
+### 5. Update Question
+PATCH {{baseUrl}}/api/questions/{{questionId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "What is the capital of France? (Updated)"
+}
+
+### 6. Delete Question
+DELETE {{baseUrl}}/api/questions/{{questionId}}
+Authorization: Bearer {{token}}
+
+### 7. Get Tags
+GET {{baseUrl}}/api/tags
+Authorization: Bearer {{token}}
+
+### 8. Get Series
+GET {{baseUrl}}/api/series
+Authorization: Bearer {{token}}
+
+### 9. Create Series
+# @name createSeries
+POST {{baseUrl}}/api/series
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test Series",
+  "description": "A test series",
+  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+}
+
+> {%
+  if (response.status === 200 || response.status === 201) {
+    client.global.set("seriesId", response.body.id);
+  }
+%}
+
+### 10. Get Events
+GET {{baseUrl}}/api/events/{{eventId}}
+Authorization: Bearer {{token}}
+
+### 11. Create Event
+# @name createEvent
+POST {{baseUrl}}/api/events
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "Test Event",
+  "start_time": "2024-12-31T20:00:00Z",
+  "location": "Test Location",
+  "series_id": "{{seriesId}}",
+  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+}
+
+> {%
+  if (response.status === 200 || response.status === 201) {
+    client.global.set("eventId", response.body.id);
+  }
+%}
+
+### 12. Admin - Get Users (Admin only)
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+
+### 13. Admin - Get Accounts (Admin only)
+GET {{baseUrl}}/api/accounts
+Authorization: Bearer {{token}}
+
+### 14. Welcome (Public)
+GET {{baseUrl}}/api

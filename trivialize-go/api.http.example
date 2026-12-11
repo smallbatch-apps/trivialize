@@ -1,0 +1,127 @@
+### Trivialize API - HTTP Requests
+### Use REST Client extension in VS Code to run these requests
+### https://marketplace.visualstudio.com/items?itemName=humao.rest-client
+
+@baseUrl = http://localhost:3000
+@token = your-jwt-token-here
+
+### Authentication Workflow:
+### 1. Run the login request below
+### 2. Copy the "token" value from the JSON response
+### 3. Replace "your-jwt-token-here" above with the actual token
+### 4. All subsequent requests will use that token
+
+### Alternative: Use environment variables
+### Create a .env file in this directory with:
+### ADMIN_USER=your-email@example.com
+### ADMIN_PASS=your-password
+### TRVIALIZE_COMPANY_ID=your-company-uuid
+
+### 1. Login - Get JWT Token
+# @name login
+# Use the email/password of a user that exists in the database
+# If you seeded the database, use the ADMIN_USER/ADMIN_PASS values from your .env
+# Otherwise, create a user first with POST /api/users (see below)
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "your-password"
+}
+
+### 1b. Create User (Public - no auth needed)
+# Create a new user account (alternative to seeding)
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "user@example.com",
+  "password": "password123",
+  "company_id": "your-company-uuid-here"
+}
+
+### After login, copy the token from the response and update @token above
+### Then you can use all the protected endpoints below
+
+### 2. Get Questions (Protected)
+GET {{baseUrl}}/api/questions
+Authorization: Bearer {{token}}
+
+### 3. Get Question by ID
+@questionId = your-question-id-here
+GET {{baseUrl}}/api/questions/{{questionId}}
+Authorization: Bearer {{token}}
+
+### 4. Create Question
+POST {{baseUrl}}/api/questions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "What is the capital of France?",
+  "type": 1,
+  "company_id": "your-company-uuid-here"
+}
+
+### 5. Update Question
+PATCH {{baseUrl}}/api/questions/{{questionId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "What is the capital of France? (Updated)"
+}
+
+### 6. Delete Question
+DELETE {{baseUrl}}/api/questions/{{questionId}}
+Authorization: Bearer {{token}}
+
+### 7. Get Tags
+GET {{baseUrl}}/api/tags
+Authorization: Bearer {{token}}
+
+### 8. Get Series
+GET {{baseUrl}}/api/series
+Authorization: Bearer {{token}}
+
+### 9. Create Series
+POST {{baseUrl}}/api/series
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test Series",
+  "description": "A test series",
+  "company_id": "your-company-uuid-here"
+}
+
+### 10. Get Event by ID
+@eventId = your-event-id-here
+GET {{baseUrl}}/api/events/{{eventId}}
+Authorization: Bearer {{token}}
+
+### 11. Create Event
+POST {{baseUrl}}/api/events
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "Test Event",
+  "start_time": "2024-12-31T20:00:00Z",
+  "location": "Test Location",
+  "series_id": "your-series-id-here",
+  "company_id": "your-company-uuid-here"
+}
+
+### 12. Admin - Get Users (Admin only)
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+
+### 13. Admin - Get Accounts (Admin only)
+GET {{baseUrl}}/api/accounts
+Authorization: Bearer {{token}}
+
+### 14. Welcome (Public - no auth needed)
+GET {{baseUrl}}/api

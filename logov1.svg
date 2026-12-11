@@ -1,0 +1,43 @@
+<svg
+  width="256"
+  height="256"
+  viewBox="0 0 256 256"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>Trivia wedge T icon</title>
+
+  <!-- background optional; remove if you want transparent -->
+  <rect width="256" height="256" fill="white"/>
+
+  <!-- outer wedge outline: 60-degree top segment -->
+  <path
+    d="M72 91
+       A112 112 0 0 1 184 91
+       L128 188
+       Z"
+    fill="none"
+    stroke="#0B57D0"
+    stroke-width="14"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+
+  <!-- top bar of the T -->
+  <rect
+    x="88"
+    y="118"
+    width="80"
+    height="24"
+    rx="12"
+    fill="#0B57D0"
+  />
+
+  <!-- stem of the T -->
+  <path
+    d="M128 132 L128 186"
+    fill="none"
+    stroke="#0B57D0"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+</svg>

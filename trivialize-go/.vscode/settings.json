@@ -1,0 +1,11 @@
+{
+  "rest-client.enableTelemetry": false,
+  "rest-client.environmentVariables": {
+    "local": {
+      "baseUrl": "http://localhost:3000",
+      "adminUser": "${env:ADMIN_USER}",
+      "adminPass": "${env:ADMIN_PASS}",
+      "companyId": "${env:TRVIALIZE_COMPANY_ID}"
+    }
+  }
+}

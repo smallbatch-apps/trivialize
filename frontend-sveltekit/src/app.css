@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Warm paper / ink palette */
+  --color-paper:        oklch(0.983 0.007 84);
+  --color-paper-2:      oklch(0.965 0.009 84);
+  --color-surface:      oklch(0.998 0.003 84);
+  --color-surface-2:    oklch(0.975 0.008 84);
+  --color-ink:          oklch(0.255 0.018 56);
+  --color-ink-soft:     oklch(0.46 0.018 56);
+  --color-ink-faint:    oklch(0.60 0.014 58);
+  --color-ink-ghost:    oklch(0.72 0.012 60);
+  --color-line:         oklch(0.905 0.009 72);
+  --color-line-strong:  oklch(0.83 0.012 70);
+
+  /* Brick accent */
+  --color-accent:       oklch(0.52 0.13 30);
+  --color-accent-deep:  oklch(0.44 0.13 30);
+  --color-accent-soft:  oklch(0.945 0.035 36);
+  --color-accent-line:  oklch(0.86 0.06 34);
+  --color-accent-ink:   oklch(0.985 0.01 60);
+
+  /* Status */
+  --color-ok:           oklch(0.55 0.11 150);
+  --color-ok-soft:      oklch(0.945 0.045 150);
+  --color-warn:         oklch(0.62 0.12 70);
+  --color-warn-soft:    oklch(0.95 0.06 80);
+
+  /* Typography */
+  --font-serif:  "Spectral", Georgia, "Times New Roman", serif;
+  --font-sans:   "Hanken Grotesk", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:   "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: "Anton", "Archivo Black", sans-serif;
+
+  /* Slide presentation theme — deliberately separate from the app's own palette above, since decks are projected and need to read from across a room */
+  --color-slide-bg:          oklch(0.19 0.025 260);
+  --color-slide-surface:     oklch(0.23 0.03 260);
+  --color-slide-ink:         oklch(0.97 0.01 90);
+  --color-slide-ink-soft:    oklch(0.80 0.02 90);
+  --color-slide-accent:      oklch(0.80 0.16 75);
+  --color-slide-accent-soft: oklch(0.32 0.07 75);
+  --color-slide-accent-line: oklch(0.55 0.13 75);
+  --color-slide-line:        oklch(0.34 0.025 260);
+  --background-image-slide-texture:
+    radial-gradient(circle at 18% 20%, oklch(0.26 0.035 260) 0%, transparent 55%),
+    radial-gradient(circle at 85% 82%, oklch(0.22 0.04 235) 0%, transparent 55%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px oklch(0.3 0.02 60 / 0.06), 0 1px 1px oklch(0.3 0.02 60 / 0.04);
+  --shadow-md: 0 4px 14px oklch(0.3 0.02 60 / 0.08), 0 1px 3px oklch(0.3 0.02 60 / 0.06);
+  --shadow-lg: 0 18px 50px oklch(0.25 0.02 60 / 0.18), 0 4px 12px oklch(0.25 0.02 60 / 0.10);
+
+  /* Border radius */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+html, body { height: 100%; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Scrollbars */
+*::-webkit-scrollbar { width: 11px; height: 11px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-ghost);
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track { background: transparent; }
