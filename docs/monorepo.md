@@ -11,8 +11,8 @@ would unify dependency management, CI, and tooling.
 
 ## Checklist
 
-- [ ] Choose monorepo tooling (Turborepo, Nx, plain workspaces, or none)
-- [ ] Decide on directory structure (`apps/api`, `apps/web`, `packages/` etc.)
-- [ ] Migrate backend and frontend into new structure
-- [ ] Update `Makefile` targets to reflect new paths
-- [ ] Update `CLAUDE.md`
+- [x] Choose monorepo tooling (Turborepo, Nx, plain workspaces, or none) — none; root Makefile
+- [x] Decide on directory structure (`apps/api`, `apps/web`, `packages/` etc.) — kept `trivialize-go/` and `frontend-sveltekit/`
+- [x] Migrate backend and frontend into new structure
+- [x] Update `Makefile` targets to reflect new paths
+- [x] Update `CLAUDE.md`
