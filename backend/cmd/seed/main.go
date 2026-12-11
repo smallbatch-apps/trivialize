@@ -37,9 +37,9 @@ func main() {
 
 	log.Println("Starting database seeding...")
 
-	companyId, err := uuid.Parse(os.Getenv("TRVIALIZE_COMPANY_ID"))
+	companyId, err := uuid.Parse(os.Getenv("TRIVIALIZE_COMPANY_ID"))
 	if err != nil {
-		log.Fatalf("Invalid TRVIALIZE_COMPANY_ID: %v", err)
+		log.Fatalf("Invalid TRIVIALIZE_COMPANY_ID: %v", err)
 		os.Exit(1)
 	}
 

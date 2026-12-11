@@ -24,7 +24,7 @@ From the repo root:
 
 ```bash
 cd backend && cp .env.example .env
-# Edit .env with your values (at minimum: TRVIALIZE_COMPANY_ID, JWT_SECRET)
+# Edit .env with your values (at minimum: TRIVIALIZE_COMPANY_ID, JWT_SECRET)
 cd ..
 
 make up-db                          # start Postgres, wait until healthy
@@ -56,7 +56,7 @@ A root-level `Makefile` provides all common commands — run `make help` for the
 
 ### Backend (`backend/.env`)
 - `DATABASE_DSN` - Required: Postgres connection string
-- `TRVIALIZE_COMPANY_ID` - Required: UUID for your company
+- `TRIVIALIZE_COMPANY_ID` - Required: UUID for your company
 - `JWT_SECRET` - Required: Secret for JWT signing
 - `ADMIN_USER` / `ADMIN_PASS` - Required for seeding
 - `GOOGLE_CLIENT_ID` / `GOOGLE_SECRET` / `GOOGLE_REDIRECT_URI` - Optional: For OAuth

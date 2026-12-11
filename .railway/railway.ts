@@ -15,7 +15,7 @@ export default defineRailway(() => {
       DATABASE_DSN: db.env.DATABASE_URL,
       UPLOAD_DIR: "/data",
       JWT_SECRET: preserve(),
-      TRVIALIZE_COMPANY_ID: preserve(),
+      TRIVIALIZE_COMPANY_ID: preserve(),
       ADMIN_USER: preserve(),
       ADMIN_PASS: preserve(),
     },

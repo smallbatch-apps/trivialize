@@ -16,7 +16,7 @@ const CompanyIDKey contextKey = "company_id"
 func JWTAuthMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// hardcoded for dev/testing; real JWT validation isn't wired up yet
-		companyID, err := uuid.Parse(os.Getenv("TRVIALIZE_COMPANY_ID"))
+		companyID, err := uuid.Parse(os.Getenv("TRIVIALIZE_COMPANY_ID"))
 
 		if err != nil {
 			log.Println(err)

@@ -15,7 +15,7 @@
 ### Create a .env file in this directory with:
 ### ADMIN_USER=your-email@example.com
 ### ADMIN_PASS=your-password
-### TRVIALIZE_COMPANY_ID=your-company-uuid
+### TRIVIALIZE_COMPANY_ID=your-company-uuid
 
 ### 1. Login - Get JWT Token
 # @name login

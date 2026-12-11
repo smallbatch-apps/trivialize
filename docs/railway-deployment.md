@@ -14,8 +14,8 @@ Deploying Trivialize to Railway at `app.trivialize.me`, leaving the apex `trivia
 ## Checklist
 
 - [ ] Get approval for the plan, then run `railway config plan` again and `railway config apply`
-- [ ] Choose the production admin email (`ADMIN_USER`)
-- [ ] Set the `preserve()`d secrets on `backend` without echoing them: `JWT_SECRET` (generated), `TRVIALIZE_COMPANY_ID` (new UUID), `ADMIN_USER`, `ADMIN_PASS` (generated; readable in the Railway dashboard)
+- [x] Choose the production admin email (`ADMIN_USER`)
+- [ ] Set the `preserve()`d secrets on `backend` without echoing them: `JWT_SECRET` (generated), `TRIVIALIZE_COMPANY_ID` (new UUID), `ADMIN_USER`, `ADMIN_PASS` (generated; readable in the Railway dashboard)
 - [ ] Confirm both services reach `SUCCESS` and the pre-deploy migration ran
 - [ ] Seed once: `railway ssh --service backend` and run `SEED_DATA=true /app/seed`
 - [ ] Add `app.trivialize.me` to `frontend` with the CLI or dashboard (IaC can't register custom domains), then add the DNS records at the registrar

@@ -46,7 +46,7 @@ Content-Type: application/json
   "name": "Test User",
   "email": "user@example.com",
   "password": "password123",
-  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+  "company_id": "{{$dotenv TRIVIALIZE_COMPANY_ID}}"
 }
 
 ### 2. Get Questions (Protected - requires auth)
@@ -66,7 +66,7 @@ Content-Type: application/json
 {
   "text": "What is the capital of France?",
   "type": 1,
-  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+  "company_id": "{{$dotenv TRIVIALIZE_COMPANY_ID}}"
 }
 
 > {%
@@ -105,7 +105,7 @@ Content-Type: application/json
 {
   "name": "Test Series",
   "description": "A test series",
-  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+  "company_id": "{{$dotenv TRIVIALIZE_COMPANY_ID}}"
 }
 
 > {%
@@ -129,7 +129,7 @@ Content-Type: application/json
   "start_time": "2024-12-31T20:00:00Z",
   "location": "Test Location",
   "series_id": "{{seriesId}}",
-  "company_id": "{{$dotenv TRVIALIZE_COMPANY_ID}}"
+  "company_id": "{{$dotenv TRIVIALIZE_COMPANY_ID}}"
 }
 
 > {%

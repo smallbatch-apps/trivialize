@@ -15,7 +15,7 @@ func RequireAdmin(next http.Handler) http.Handler {
 			return
 		}
 
-		expectedCompanyID, err := uuid.Parse(os.Getenv("TRVIALIZE_COMPANY_ID"))
+		expectedCompanyID, err := uuid.Parse(os.Getenv("TRIVIALIZE_COMPANY_ID"))
 		if err != nil {
 			http.Error(w, "Internal server error", http.StatusInternalServerError)
 			return

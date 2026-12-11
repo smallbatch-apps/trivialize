@@ -57,7 +57,7 @@ See `.env.example` for required environment variables.
 
 **Required:**
 - `DATABASE_DSN` - Postgres connection string
-- `TRVIALIZE_COMPANY_ID` - UUID for your company
+- `TRIVIALIZE_COMPANY_ID` - UUID for your company
 - `JWT_SECRET` - Secret key for JWT token signing
 
 **Optional:**
