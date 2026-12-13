@@ -57,9 +57,10 @@ export default defineRailway(() => {
   const site = service("site", {
     source: github(REPO, { branch: "main", rootDirectory: "/site" }),
     build: { builder: "RAILPACK", watchPatterns: ["/site/**"] },
-    env: {
-      RAILPACK_SPA_OUTPUT_DIR: "public",
+    networking: {
+      customDomains: { "trivialize.me": { port: 8080 } },
     },
+    cdn: { enabled: true },
   });
 
   return project("trivialize", {
