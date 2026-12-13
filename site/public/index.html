@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trivialize — for trivia-night hosts</title>
+  <meta name="description" content="Trivialize keeps every trivia question you’ve written in one tagged bank, answers attached, and builds your rounds in one click.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trivialize">
+  <meta property="og:title" content="Trivialize — Run the quiz. Skip the spreadsheet.">
+  <meta property="og:description" content="One tagged question bank, answers attached. Build every round for your trivia night in one click.">
+  <meta property="og:image" content="/assets/og-image.jpg"><!-- TODO: make absolute once the domain is known -->
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="618">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trivialize — Run the quiz. Skip the spreadsheet.">
+  <meta name="twitter:description" content="One tagged question bank, answers attached. Build every round for your trivia night in one click.">
+  <meta name="twitter:image" content="/assets/og-image.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="/styles.css" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden bg-bg font-sans leading-ui text-ink">
+  <header class="mx-auto flex max-w-316 flex-wrap items-center justify-between gap-x-6 gap-y-4 px-8 py-6">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span aria-hidden="true" class="flex size-9 items-center justify-center rounded-control bg-accent font-display text-xl leading-none font-bold text-white">T</span>
+      <span class="font-display text-wordmark font-bold">Trivialize</span>
+    </a>
+    <nav aria-label="Main" class="flex flex-wrap items-center gap-7">
+      <a href="#how" class="nav-link">How it works</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="/pricing/" class="nav-link">Pricing</a>
+      <a href="#" class="nav-link">Sign in</a><!-- TODO: link -->
+      <a href="#" class="btn-primary min-h-11 rounded-control px-5">Get started</a><!-- TODO: link -->
+    </nav>
+  </header>
+
+  <main>
+    <section id="top" class="mx-auto flex max-w-316 flex-col items-center gap-7 px-8 pt-18 text-center">
+      <span class="inline-flex min-h-8 items-center rounded-full bg-chip px-3.5 text-sm font-semibold text-chip-ink">For quizmasters and trivia-night hosts</span>
+      <h1 class="max-w-hero font-display text-hero font-bold text-balance">Run the quiz. Skip the spreadsheet.</h1>
+      <p class="max-w-152 text-xl leading-body text-pretty text-muted">Trivialize keeps every question you’ve written in one tagged bank, answers attached. When it’s time to build a round, pull ten Sport questions in one go — and get on with the night.</p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="#" class="btn-primary min-h-14 rounded-xl px-7 text-lg leading-none">Get started</a><!-- TODO: link -->
+        <a href="#how" class="text-link font-semibold underline hover:text-black">See how it works</a>
+      </div>
+      <picture class="mt-10 block w-full">
+        <source type="image/avif" srcset="/assets/hero-slide-800.avif 800w, /assets/hero-slide-1400.avif 1400w, /assets/hero-slide-2190.avif 2190w" sizes="(min-width: 1264px) 1200px, calc(100vw - 64px)">
+        <source type="image/webp" srcset="/assets/hero-slide-800.webp 800w, /assets/hero-slide-1400.webp 1400w, /assets/hero-slide-2190.webp 2190w" sizes="(min-width: 1264px) 1200px, calc(100vw - 64px)">
+        <img src="/assets/hero-slide-1400.webp" width="2190" height="1128" fetchpriority="high" alt="A Trivialize quiz slide asking: What's the best way to manage your quiz questions and events? A: Excel spreadsheets, B: Trivialize, C: Notes app, D: Post-it Notes" class="block h-auto w-full rounded-card bg-ink shadow-hero">
+      </picture>
+    </section>
+
+    <section id="how" class="mx-auto flex max-w-316 flex-col gap-12 px-8 pt-32 pb-16">
+      <h2 class="font-display text-section font-bold">Manage your questions and answers all in one place.</h2>
+      <ul class="grid grid-cols-cards gap-6">
+        <li class="card">
+          <h3 class="font-display text-card-title font-bold">Add your questions</h3>
+          <p class="leading-body text-muted">Set the question type as multiple choice or others, set possible answers, tag with genre or difficulty, and add images or audio.</p>
+        </li>
+        <li class="card">
+          <h3 class="font-display text-card-title font-bold">Build the round</h3>
+          <p class="leading-body text-muted">Pick a tag and autofill to create a round in seconds, then tweak it to optimise for your audience.</p>
+        </li>
+        <li class="card">
+          <h3 class="font-display text-card-title font-bold">Manage events and venues</h3>
+          <p class="leading-body text-muted">Run multiple series at different venues, create trivia nights in different places with ease, and make sure questions aren’t reused in the same series.</p>
+        </li>
+        <li class="card">
+          <span class="badge badge-green">Almost done</span>
+          <h3 class="font-display text-card-title font-bold">Create and export slide decks</h3>
+          <p class="leading-body text-muted">Auto-create slide decks with images and custom text and export directly to PowerPoint, or run your slides straight from Trivialize for a hassle-free night.</p>
+        </li>
+        <li class="card">
+          <span class="badge badge-grey">Coming soon</span>
+          <h3 class="font-display text-card-title font-bold">Event management</h3>
+          <p class="leading-body text-muted">Let teams register with their name, number of players and more — either before the event or on the night.</p>
+        </li>
+        <li class="card">
+          <span class="badge badge-grey">Coming soon</span>
+          <h3 class="font-display text-card-title font-bold">Lose the pen and paper</h3>
+          <p class="leading-body text-muted">Give each team a tablet, or let them answer on their own device, for the most seamless, streamlined event handling.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="features" class="mx-auto flex max-w-316 flex-col gap-28 px-8 pt-16 pb-32">
+      <div class="grid items-center gap-14 lg:grid-cols-2">
+        <div class="flex flex-col gap-4.5">
+          <h2 class="feature-heading">See all your questions. Add, edit and improve.</h2>
+          <p class="feature-copy">Don’t store everything in Excel files or notes apps. Keep your questions searchable and sortable, and track where and how recently you used each one. Have questions ready for the future, and add new ideas quickly and easily.</p>
+        </div>
+        <picture class="screenshot-frame">
+          <source type="image/avif" srcset="/assets/question-bank-800.avif 800w, /assets/question-bank-1400.avif 1400w, /assets/question-bank-2200.avif 2200w" sizes="(min-width: 1264px) 552px, (min-width: 1024px) calc(50vw - 80px), calc(100vw - 84px)">
+          <source type="image/webp" srcset="/assets/question-bank-800.webp 800w, /assets/question-bank-1400.webp 1400w, /assets/question-bank-2200.webp 2200w" sizes="(min-width: 1264px) 552px, (min-width: 1024px) calc(50vw - 80px), calc(100vw - 84px)">
+          <img src="/assets/question-bank-1400.webp" width="2860" height="1460" loading="lazy" alt="Trivialize question bank: a searchable, tagged list of questions with the edit panel open">
+        </picture>
+      </div>
+
+      <div class="grid items-center gap-14 lg:grid-cols-2">
+        <picture class="screenshot-frame order-2 lg:order-1">
+          <source type="image/avif" srcset="/assets/round-builder-800.avif 800w, /assets/round-builder-1400.avif 1400w, /assets/round-builder-2200.avif 2200w" sizes="(min-width: 1264px) 552px, (min-width: 1024px) calc(50vw - 80px), calc(100vw - 84px)">
+          <source type="image/webp" srcset="/assets/round-builder-800.webp 800w, /assets/round-builder-1400.webp 1400w, /assets/round-builder-2200.webp 2200w" sizes="(min-width: 1264px) 552px, (min-width: 1024px) calc(50vw - 80px), calc(100vw - 84px)">
+          <img src="/assets/round-builder-1400.webp" width="2866" height="1684" loading="lazy" alt="Trivialize round builder: five rounds being filled from a tagged question backlog">
+        </picture>
+        <div class="order-1 flex flex-col gap-4.5 lg:order-2">
+          <h2 class="feature-heading">Ten sport questions for round three? One click.</h2>
+          <p class="feature-copy">Choose a tag and how many questions you need, and Trivialize fills the round from your bank. Swap anything you don’t like and your quiz is ready to run.</p>
+        </div>
+      </div>
+
+      <div class="grid items-center gap-14 lg:grid-cols-2">
+        <div class="flex flex-col items-start gap-4.5">
+          <span class="badge badge-green">Almost done</span>
+          <h2 class="feature-heading">Your round, ready for the big screen.</h2>
+          <p class="feature-copy">Trivialize builds the slide deck for you, with your questions, images and custom text. Export it straight to PowerPoint, or run the slides from Trivialize on the night.</p>
+        </div>
+        <picture class="screenshot-frame">
+          <source type="image/avif" srcset="/assets/slide-deck-800.avif 800w, /assets/slide-deck-1400.avif 1400w, /assets/slide-deck-2200.avif 2200w" sizes="(min-width: 1264px) 552px, (min-width: 1024px) calc(50vw - 80px), calc(100vw - 84px)">
+          <source type="image/webp" srcset="/assets/slide-deck-800.webp 800w, /assets/slide-deck-1400.webp 1400w, /assets/slide-deck-2200.webp 2200w" sizes="(min-width: 1264px) 552px, (min-width: 1024px) calc(50vw - 80px), calc(100vw - 84px)">
+          <img src="/assets/slide-deck-1400.webp" width="2862" height="1706" loading="lazy" alt="Trivialize slide deck editor showing an event title slide">
+        </picture>
+      </div>
+    </section>
+
+    <section aria-label="What hosts say" class="bg-ink text-bg">
+      <figure class="mx-auto flex max-w-316 flex-col gap-7 px-8 py-28">
+        <blockquote class="max-w-184 font-display text-quote font-medium text-balance">
+          <p>“This is a gamechanger”</p>
+        </blockquote>
+        <figcaption class="text-quote-sub">Cav</figcaption>
+      </figure>
+    </section>
+
+    <section id="start" class="mx-auto flex max-w-316 flex-col items-center gap-7 px-8 py-32 text-center">
+      <h2 class="max-w-closing font-display text-closing font-bold text-balance">Your next quiz night, sorted in minutes.</h2>
+      <p class="max-w-136 text-cta leading-body text-muted">Bring your questions, tag them once, and build every round from here on out.</p>
+      <a href="#" class="btn-primary min-h-15 rounded-xl px-8 text-cta leading-none">Get started</a><!-- TODO: link -->
+    </section>
+  </main>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-316 flex-wrap items-center justify-between gap-x-8 gap-y-4 p-8 text-footer text-muted">
+      <span class="font-display text-lg leading-none font-bold text-ink">Trivialize</span>
+      <nav aria-label="Footer" class="flex flex-wrap gap-6">
+        <a href="/pricing/" class="hover:text-black">Pricing</a>
+        <a href="#" class="hover:text-black">Privacy</a><!-- TODO: link -->
+        <a href="#" class="hover:text-black">Terms</a><!-- TODO: link -->
+        <a href="#" class="hover:text-black">Contact</a><!-- TODO: link -->
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

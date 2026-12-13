@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trivialize — for trivia-night hosts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#15171C}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="background: #F5F6F8; color: #15171C; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <!-- Nav -->
+  <header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+      <span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: {{accent}}; color: #FFFFFF; font: 700 20px/1 'Space Grotesk', system-ui, sans-serif">T</span>
+      <span style="font: 700 22px/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em">Trivialize</span>
+    </a>
+    <nav aria-label="Main" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+      <a href="#how" style="text-decoration: none; font-weight: 500; font-size: 16px">How it works</a>
+      <a href="#features" style="text-decoration: none; font-weight: 500; font-size: 16px">Features</a>
+      <a href="Pricing.dc.html" style="text-decoration: none; font-weight: 500; font-size: 16px">Pricing</a>
+      <a href="#top" style="text-decoration: none; font-weight: 500; font-size: 16px">Sign in</a>
+      <a href="#start" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 10px; background: {{accent}}; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Get started</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+    <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #E4E7F0; font-size: 14px; font-weight: 600; color: #2E3340">For quizmasters and trivia-night hosts</span>
+    <h1 style="margin: 0; max-width: 15ch; font: 700 clamp(48px, 6.6vw, 88px)/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.04em; text-wrap: balance">Run the quiz. Skip the spreadsheet.</h1>
+    <p style="margin: 0; max-width: 38rem; font-size: 20px; line-height: 1.55; color: #4A4F5C; text-wrap: pretty">Trivialize keeps every question you’ve written in one tagged bank, answers attached. When it’s time to build a round, pull ten Sport questions in one go — and get on with the night.</p>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap">
+      <a href="#start" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font: 600 18px/1 Inter, system-ui, sans-serif; text-decoration: none">Get started</a>
+      <a href="#how" style="font-weight: 600; font-size: 17px">See how it works</a>
+    </div>
+    <img alt="A Trivialize quiz slide asking: What's the best way to manage your quiz questions and events? A: Excel spreadsheets, B: Trivialize, C: Notes app, D: Post-it Notes" style="width: 100%; margin-top: 40px; aspect-ratio: 2190 / 1128; border-radius: 20px; display: block; min-width: 0; object-fit: cover; background: #111827; box-shadow: 0 2px 4px rgba(21, 23, 28, 0.08), 0 40px 90px rgba(21, 23, 28, 0.22)" src="/_blob/146c5dfb360cbab27aa27a0d76609ff6">
+  </section>
+
+  <!-- How it works -->
+  <section id="how" style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 64px; display: flex; flex-direction: column; gap: 48px">
+    <h2 style="margin: 0; font: 700 clamp(36px, 4.6vw, 52px)/1.05 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.03em">Manage your questions and answers all in one place.</h2>
+    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
+      <li style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E4EC">
+        <h3 style="margin: 0; font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.01em">Add your questions</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4F5C">Set the question type as multiple choice or others, set possible answers, tag with genre or difficulty, and add images or audio.</p>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E4EC">
+        <h3 style="margin: 0; font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.01em">Build the round</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4F5C">Pick a tag and autofill to create a round in seconds, then tweak it to optimise for your audience.</p>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E4EC">
+        <h3 style="margin: 0; font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.01em">Manage events and venues</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4F5C">Run multiple series at different venues, create trivia nights in different places with ease, and make sure questions aren’t reused in the same series.</p>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E4EC">
+        <span style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: #E3F4EC; color: #0B5D3B; font-size: 13px; font-weight: 600">Almost done</span>
+        <h3 style="margin: 0; font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.01em">Create and export slide decks</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4F5C">Auto-create slide decks with images and custom text and export directly to PowerPoint, or run your slides straight from Trivialize for a hassle-free night.</p>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E4EC">
+        <span style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: #E4E7F0; color: #2E3340; font-size: 13px; font-weight: 600">Coming soon</span>
+        <h3 style="margin: 0; font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.01em">Event management</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4F5C">Let teams register with their name, number of players and more — either before the event or on the night.</p>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E4EC">
+        <span style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: #E4E7F0; color: #2E3340; font-size: 13px; font-weight: 600">Coming soon</span>
+        <h3 style="margin: 0; font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.01em">Lose the pen and paper</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A4F5C">Give each team a tablet, or let them answer on their own device, for the most seamless, streamlined event handling.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Features -->
+  <section id="features" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 128px; display: flex; flex-direction: column; gap: 112px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font: 700 clamp(32px, 3.8vw, 44px)/1.08 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance">See all your questions. Add, edit and improve.</h2>
+        <p style="margin: 0; max-width: 32rem; font-size: 18px; line-height: 1.6; color: #4A4F5C">Don’t store everything in Excel files or notes apps. Keep your questions searchable and sortable, and track where and how recently you used each one. Have questions ready for the future, and add new ideas quickly and easily.</p>
+      </div>
+      <div style="padding: 10px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 20px 50px rgba(21, 23, 28, 0.10)">
+        <img src="/_blob/e42e28845bd52f7bff4fc2ff6304c63f" width="864" height="441" style="max-width: 100%; height: auto; display: block; object-fit: cover; width: 864px; aspect-ratio: 2860 / 1460">
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; align-items: center">
+      <div style="padding: 10px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 20px 50px rgba(21, 23, 28, 0.10)">
+        <img style="width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; display: block; min-width: 0; object-fit: contain" src="/_blob/e9858fb2c77ec2ae72b587681cd0bd39">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font: 700 clamp(32px, 3.8vw, 44px)/1.08 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance">Ten sport questions for round three? One click.</h2>
+        <p style="margin: 0; max-width: 32rem; font-size: 18px; line-height: 1.6; color: #4A4F5C">Choose a tag and how many questions you need, and Trivialize fills the round from your bank. Swap anything you don’t like and your quiz is ready to run.</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+        <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: #E3F4EC; color: #0B5D3B; font-size: 13px; font-weight: 600">Almost done</span>
+        <h2 style="margin: 0; font: 700 clamp(32px, 3.8vw, 44px)/1.08 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance">Your round, ready for the big screen.</h2>
+        <p style="margin: 0; max-width: 32rem; font-size: 18px; line-height: 1.6; color: #4A4F5C">Trivialize builds the slide deck for you, with your questions, images and custom text. Export it straight to PowerPoint, or run the slides from Trivialize on the night.</p>
+      </div>
+      <div style="padding: 10px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 20px 50px rgba(21, 23, 28, 0.10)">
+        <img style="width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; display: block; min-width: 0; object-fit: contain" src="/_blob/4c4a85d62d8b0a698a509a4fc505ae7a">
+      </div>
+    </div>
+  </section>
+
+  <!-- Host quote -->
+  <section aria-label="What hosts say" style="background: #15171C; color: #F5F6F8">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 28px">
+      <p style="margin: 0; max-width: 46rem; font: 500 clamp(28px, 3.4vw, 40px)/1.25 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance">“This is a gamechanger”</p>
+      <span style="font-size: 16px; color: #B9BECB">Cav</span>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="start" style="max-width: 1200px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+    <h2 style="margin: 0; max-width: 18ch; font: 700 clamp(40px, 5.6vw, 72px)/1.02 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.04em; text-wrap: balance">Your next quiz night, sorted in minutes.</h2>
+    <p style="margin: 0; max-width: 34rem; font-size: 19px; line-height: 1.55; color: #4A4F5C">Bring your questions, tag them once, and build every round from here on out.</p>
+    <a href="#top" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border-radius: 12px; background: {{accent}}; color: #FFFFFF; font: 600 19px/1 Inter, system-ui, sans-serif; text-decoration: none">Get started</a>
+  </section>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid #E1E4EC">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; font-size: 15px; color: #4A4F5C">
+      <span style="font: 700 18px/1 'Space Grotesk', system-ui, sans-serif; color: #15171C">Trivialize</span>
+      <nav aria-label="Footer" style="display: flex; gap: 24px; flex-wrap: wrap">
+        <a href="Pricing.dc.html" style="text-decoration: none; color: #4A4F5C">Pricing</a>
+        <a href="#top" style="text-decoration: none; color: #4A4F5C">Privacy</a>
+        <a href="#top" style="text-decoration: none; color: #4A4F5C">Terms</a>
+        <a href="#top" style="text-decoration: none; color: #4A4F5C">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2B45E0","options":["#2B45E0","#C2410C","#0F766E","#6D28D9"]},"$preview":{"width":1440,"height":5150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#2B45E0' };
+  }
+}
+</script>
+</body>
+</html>
