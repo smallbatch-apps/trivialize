@@ -34,12 +34,12 @@ Deploying Trivialize to Railway at `app.trivialize.me`, leaving the apex `trivia
 
 ## Demo and dev account (TRIV-1)
 
-- [ ] Set `DEV_USER` and `DEV_PASS` on `backend`
-- [ ] Merge, then run `railway config plan` and confirm it only adds `demo-reset` and the two variables before `railway config apply`
-- [ ] Confirm the pre-deploy migration reached version 3 (cascading deletes)
-- [ ] Seed again: `railway ssh --service backend` and run `SEED_DATA=true /app/seed`
-- [ ] Open `https://app.trivialize.me/demo` and check the banner, then log in as `DEV_USER`
-- [ ] Run the `demo-reset` service once by hand and confirm it succeeds
+- [x] Set `DEV_USER` and `DEV_PASS` on `backend`
+- [x] Merge, then run `railway config plan` and confirm it only adds `demo-reset` and the two variables before `railway config apply`
+- [x] Confirm the pre-deploy migration reached version 3 (cascading deletes)
+- [x] Seed again: `railway ssh --service backend` and run `SEED_DATA=true /app/seed`
+- [x] Open `https://app.trivialize.me/demo` and check the banner, then log in as `DEV_USER`
+- [x] Run the `demo-reset` service once by hand and confirm it succeeds
 
 ## Follow-ups
 
