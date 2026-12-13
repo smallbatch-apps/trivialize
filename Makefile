@@ -1,4 +1,4 @@
-.PHONY: dev backend frontend up-db down clean ps migrate generate seed reset reset-and-seed migrate-and-seed help
+.PHONY: dev backend frontend up-db down clean ps migrate generate seed demo-reset reset reset-and-seed migrate-and-seed help
 
 BACKEND_CMD := $(shell command -v air > /dev/null 2>&1 && echo "air" || echo "go run main.go")
 
@@ -35,6 +35,9 @@ generate: ## Regenerate sqlc query code (requires the sqlc CLI)
 
 seed: ## Seed the database
 	$(MAKE) -C backend seed
+
+demo-reset: ## Delete and reseed the shared demo company
+	$(MAKE) -C backend demo-reset
 
 reset: ## Reset the database
 	$(MAKE) -C backend reset

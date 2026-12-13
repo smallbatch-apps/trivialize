@@ -10,7 +10,8 @@ A root-level Makefile provides all common commands:
 - `make backend` — start the Go backend only (uses Air for hot-reload if available)
 - `make frontend` — start the SvelteKit frontend only
 - `make migrate` — run database migrations
-- `make seed` — seed the database
+- `make seed` — seed the database (admin, `DEV_USER` and demo accounts)
+- `make demo-reset` — delete and reseed the shared demo company
 - `make reset` — reset the database
 - `make reset-and-seed` — reset and seed in one step
 - `make migrate-and-seed` — migrate and seed in one step

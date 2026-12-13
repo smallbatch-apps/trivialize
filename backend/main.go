@@ -43,6 +43,7 @@ func setupRoutes() *chi.Mux {
 
 	// unauthed routes
 	r.Post("/api/login", routes.LoginUser)
+	r.Post("/api/demo-login", routes.DemoLogin)
 	r.Post("/api/auth/callbacks/{provider}", routes.AuthenticateSocialUser)
 
 	// Protected routes
@@ -77,7 +78,7 @@ func setupRoutes() *chi.Mux {
 
 		// documents
 		r.Post("/documents", routes.CreateDocument)
-		r.Post("/documents/upload", routes.UploadDocument)
+		r.With(appMiddleware.RejectDemo).Post("/documents/upload", routes.UploadDocument)
 		r.Patch("/documents/{id}", routes.UpdateDocument)
 		r.Delete("/documents/{id}", routes.DeleteDocument)
 

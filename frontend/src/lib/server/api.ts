@@ -79,6 +79,10 @@ export async function login(email: string, password: string) {
   });
 }
 
+export async function demoLogin() {
+  return apiFetch<LoginResponse>('demo-login', { method: 'POST' });
+}
+
 export async function oauthCallback(provider: string, code: string) {
   const response = await fetch(backendUrl(`/api/auth/callbacks/${provider}`), {
     method: 'POST',

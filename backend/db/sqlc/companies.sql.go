@@ -11,6 +11,17 @@ import (
 	"github.com/google/uuid"
 )
 
+const companyExists = `-- name: CompanyExists :one
+SELECT EXISTS (SELECT 1 FROM companies WHERE id = $1)
+`
+
+func (q *Queries) CompanyExists(ctx context.Context, id uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, companyExists, id)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
 const createCompany = `-- name: CreateCompany :one
 INSERT INTO companies (id, created_at, updated_at, name)
 VALUES ($1, now(), now(), $2)
@@ -33,4 +44,13 @@ func (q *Queries) CreateCompany(ctx context.Context, arg CreateCompanyParams) (C
 		&i.Name,
 	)
 	return i, err
+}
+
+const deleteCompany = `-- name: DeleteCompany :exec
+DELETE FROM companies WHERE id = $1
+`
+
+func (q *Queries) DeleteCompany(ctx context.Context, id uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteCompany, id)
+	return err
 }

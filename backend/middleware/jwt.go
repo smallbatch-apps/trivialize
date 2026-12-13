@@ -10,6 +10,7 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
+	"github.com/smallbatch-apps/trivialize/backend/models"
 )
 
 type contextKey string
@@ -21,6 +22,7 @@ const tokenLifetime = 24 * time.Hour
 type Claims struct {
 	Email     string    `json:"email"`
 	CompanyID uuid.UUID `json:"company_id"`
+	Demo      bool      `json:"demo,omitempty"`
 	jwt.RegisteredClaims
 }
 
@@ -41,6 +43,7 @@ func SignToken(email string, companyID uuid.UUID) (string, error) {
 	claims := Claims{
 		Email:     email,
 		CompanyID: companyID,
+		Demo:      companyID == models.DemoCompanyID,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(tokenLifetime)),
 		},

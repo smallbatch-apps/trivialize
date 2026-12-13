@@ -1,7 +1,6 @@
-import { dev } from '$app/env';
 import { fail, redirect } from '@sveltejs/kit';
 import { login, ApiError } from '#lib/server/api.ts';
-import { TOKEN_COOKIE, TOKEN_MAX_AGE } from '#lib/server/auth.ts';
+import { setSession } from '#lib/server/auth.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -30,20 +29,7 @@ export const actions: Actions = {
     }
 
     // outside the try/catch — redirect() throws, and catch would report it as failure
-    cookies.set(TOKEN_COOKIE, result.token, {
-      path: '/',
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: !dev,
-      maxAge: TOKEN_MAX_AGE
-    });
-    cookies.set('user_name', result.name, {
-      path: '/',
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: !dev,
-      maxAge: TOKEN_MAX_AGE
-    });
+    setSession(cookies, result);
     throw redirect(303, '/questions');
   }
 };

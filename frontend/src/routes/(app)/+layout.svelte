@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import Icon from '#lib/components/ui/Icon.svelte';
+  import DemoBanner from '#lib/components/DemoBanner.svelte';
   import type { LayoutData } from './$types';
   import type { Snippet } from 'svelte';
 
@@ -28,6 +29,10 @@
 }} />
 
 <div class="h-full flex flex-col bg-paper">
+
+  {#if data.user.demo}
+    <DemoBanner />
+  {/if}
 
   <!-- Topbar: 56px -->
   <header class="h-14 flex-none flex items-center gap-5 px-5 bg-surface border-b border-line z-30 relative">
