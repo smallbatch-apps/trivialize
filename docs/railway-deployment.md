@@ -41,6 +41,16 @@ Deploying Trivialize to Railway at `app.trivialize.me`, leaving the apex `trivia
 - [x] Open `https://app.trivialize.me/demo` and check the banner, then log in as `DEV_USER`
 - [x] Run the `demo-reset` service once by hand and confirm it succeeds
 
+## Promo site (TRIV-12)
+
+The `site` service builds `/site` with Railpack (`npm run build`) and serves `site/public` as static files (`RAILPACK_SPA_OUTPUT_DIR=public`, no start command).
+
+- [ ] Merge the TRIV-12 PR, then run `railway config plan` and confirm it only adds `site` before `railway config apply`
+- [ ] Confirm the `site` deployment reaches `SUCCESS` and is served as a static website
+- [ ] Check that an unknown path returns a 404 rather than the landing page; if it doesn't, turn off SPA fallback
+- [ ] Add `trivialize.me` (and `www`) to `site` with the CLI or dashboard, add the DNS records at the registrar, and record the domain in `.railway/railway.ts`
+- [ ] Make the `og:image` URLs absolute on both pages now that the domain is known
+
 ## Follow-ups
 
 - [ ] Upgrade local Docker Postgres from 17 to 18 to match production (needs a dump/restore; the data volume can't be upgraded in place)

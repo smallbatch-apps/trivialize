@@ -1,4 +1,4 @@
-.PHONY: dev backend frontend up-db down clean ps migrate generate seed demo-reset reset reset-and-seed migrate-and-seed help
+.PHONY: dev backend frontend site site-css site-serve up-db down clean ps migrate generate seed demo-reset reset reset-and-seed migrate-and-seed help
 
 BACKEND_CMD := $(shell command -v air > /dev/null 2>&1 && echo "air" || echo "go run main.go")
 
@@ -26,6 +26,15 @@ backend: ## Start the Go backend
 
 frontend: ## Start the SvelteKit frontend
 	cd frontend && npm run dev
+
+site: ## Start the promo site: Tailwind watcher plus a static server on :3003
+	$(MAKE) -j2 site-css site-serve
+
+site-css:
+	cd site && npm run dev
+
+site-serve:
+	python3 -m http.server 3003 -d site/public
 
 migrate: ## Run database migrations
 	$(MAKE) -C backend migrate

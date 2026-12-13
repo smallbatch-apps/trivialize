@@ -9,6 +9,7 @@ A root-level Makefile provides all common commands:
 - `make dev` — start backend and SvelteKit frontend in parallel
 - `make backend` — start the Go backend only (uses Air for hot-reload if available)
 - `make frontend` — start the SvelteKit frontend only
+- `make site` — start the static promo site on :3003 (run `npm install` in `site/` first)
 - `make migrate` — run database migrations
 - `make seed` — seed the database (admin, `DEV_USER` and demo accounts)
 - `make demo-reset` — delete and reseed the shared demo company
@@ -19,6 +20,7 @@ A root-level Makefile provides all common commands:
 ## Active Directories
 - `backend/` - Active Go backend (CURRENT)
 - `frontend/` - Active SvelteKit frontend (CURRENT)
+- `site/` - Static promo site: plain HTML in `site/public/`, Tailwind v4 via the CLI, no JavaScript
 
 ## Tech Stacks
 

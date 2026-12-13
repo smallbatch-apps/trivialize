@@ -54,7 +54,15 @@ export default defineRailway(() => {
     },
   });
 
+  const site = service("site", {
+    source: github(REPO, { branch: "main", rootDirectory: "/site" }),
+    build: { builder: "RAILPACK", watchPatterns: ["/site/**"] },
+    env: {
+      RAILPACK_SPA_OUTPUT_DIR: "public",
+    },
+  });
+
   return project("trivialize", {
-    resources: [db, backend, demoReset, frontend],
+    resources: [db, backend, demoReset, frontend, site],
   });
 });
