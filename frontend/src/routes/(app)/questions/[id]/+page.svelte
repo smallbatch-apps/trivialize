@@ -109,7 +109,7 @@
   <div>
     <div class="text-xs font-bold tracking-wider uppercase text-ink-faint mb-2">Images</div>
     {#key q.id}
-      <DocumentList documents={q.documents ?? []} />
+      <DocumentList documents={q.documents ?? []} uploadsDisabled={data.user.demo} />
     {/key}
   </div>
 

@@ -61,6 +61,21 @@ func LoginUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	writeSession(w, user)
+}
+
+func DemoLogin(w http.ResponseWriter, r *http.Request) {
+	user, err := services.NewUserService().GetUserByEmail(r.Context(), models.DemoUserEmail)
+	if err != nil {
+		log.Println("Demo user unavailable:", err)
+		w.WriteHeader(http.StatusServiceUnavailable)
+		json.NewEncoder(w).Encode(map[string]string{"error": "The demo is not available right now."})
+		return
+	}
+	writeSession(w, user)
+}
+
+func writeSession(w http.ResponseWriter, user models.User) {
 	tokenString, err := middleware.SignToken(user.Email, user.CompanyID)
 	if err != nil {
 		log.Println("Could not sign the token", err)

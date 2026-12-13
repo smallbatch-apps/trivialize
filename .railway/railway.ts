@@ -18,9 +18,24 @@ export default defineRailway(() => {
       TRIVIALIZE_COMPANY_ID: preserve(),
       ADMIN_USER: preserve(),
       ADMIN_PASS: preserve(),
+      DEV_USER: preserve(),
+      DEV_PASS: preserve(),
     },
     volumeMounts: {
       "/data": volume("uploads", { region: "asia-southeast1-eqsg3a", sizeMB: 5000 }),
+    },
+  });
+
+  const demoReset = service("demo-reset", {
+    source: github(REPO, { branch: "main", rootDirectory: "/backend" }),
+    build: { watchPatterns: ["/backend/**"] },
+    deploy: {
+      startCommand: "/app/demo-reset",
+      cronSchedule: "0 20 * * *", // 03:00 in Bangkok
+      restartPolicyType: "NEVER",
+    },
+    env: {
+      DATABASE_DSN: db.env.DATABASE_URL,
     },
   });
 
@@ -40,6 +55,6 @@ export default defineRailway(() => {
   });
 
   return project("trivialize", {
-    resources: [db, backend, frontend],
+    resources: [db, backend, demoReset, frontend],
   });
 });

@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 export type JwtPayload = {
   email?: string;
   company_id?: string;
+  demo?: boolean;
   exp?: number;
 };
 

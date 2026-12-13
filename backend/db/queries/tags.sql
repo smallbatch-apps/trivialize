@@ -11,6 +11,11 @@ INSERT INTO tags (id, text, icon, colour, icon_colour, icon_secondary_colour)
 VALUES (sqlc.arg(id), sqlc.arg(text), sqlc.arg(icon), sqlc.arg(colour), sqlc.arg(icon_colour), sqlc.arg(icon_secondary_colour))
 RETURNING *;
 
+-- name: EnsureTag :exec
+INSERT INTO tags (id, text, icon, colour, icon_colour, icon_secondary_colour)
+VALUES (sqlc.arg(id), sqlc.arg(text), sqlc.arg(icon), sqlc.arg(colour), sqlc.arg(icon_colour), sqlc.arg(icon_secondary_colour))
+ON CONFLICT (id) DO NOTHING;
+
 -- name: DeleteQuestionTags :exec
 DELETE FROM question_tags WHERE question_id = sqlc.arg(question_id);
 

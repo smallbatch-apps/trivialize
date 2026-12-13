@@ -71,6 +71,33 @@ func (q *Queries) DeleteQuestionTags(ctx context.Context, questionID uuid.UUID) 
 	return err
 }
 
+const ensureTag = `-- name: EnsureTag :exec
+INSERT INTO tags (id, text, icon, colour, icon_colour, icon_secondary_colour)
+VALUES ($1, $2, $3, $4, $5, $6)
+ON CONFLICT (id) DO NOTHING
+`
+
+type EnsureTagParams struct {
+	ID                  uuid.UUID
+	Text                string
+	Icon                string
+	Colour              string
+	IconColour          string
+	IconSecondaryColour string
+}
+
+func (q *Queries) EnsureTag(ctx context.Context, arg EnsureTagParams) error {
+	_, err := q.db.Exec(ctx, ensureTag,
+		arg.ID,
+		arg.Text,
+		arg.Icon,
+		arg.Colour,
+		arg.IconColour,
+		arg.IconSecondaryColour,
+	)
+	return err
+}
+
 const listTags = `-- name: ListTags :many
 SELECT id, text, icon, colour, icon_colour, icon_secondary_colour FROM tags ORDER BY text
 `

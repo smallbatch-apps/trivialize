@@ -2,6 +2,7 @@ export type User = {
   id: string;
   email: string;
   name: string;
+  demo: boolean;
 };
 
 export type Answer = {

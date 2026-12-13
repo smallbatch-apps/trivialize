@@ -1,4 +1,4 @@
-.PHONY: migrate generate seed reset reset-and-seed help
+.PHONY: migrate generate seed demo-reset reset reset-and-seed help
 
 help: ## Show this help message
 	@echo 'Usage: make [target]'
@@ -17,6 +17,10 @@ generate: ## Regenerate sqlc query code from db/queries and db/migrations (requi
 seed: ## Seed the database (requires SEED_DATA=true)
 	@echo "Seeding database..."
 	@go run cmd/seed/main.go
+
+demo-reset: ## Delete and reseed the shared demo company
+	@echo "Resetting the demo..."
+	@go run cmd/demo-reset/main.go
 
 reset: ## Drop schema and run migrations (full reset; use root `make clean` to wipe the volume)
 	@echo "Resetting database..."

@@ -17,19 +17,29 @@ Deploying Trivialize to Railway at `app.trivialize.me`, leaving the apex `trivia
 - [x] Choose the production admin email (`ADMIN_USER`)
 - [x] Set the `preserve()`d secrets on `backend` without echoing them: `JWT_SECRET` (generated), `TRIVIALIZE_COMPANY_ID` (new UUID), `ADMIN_USER`, `ADMIN_PASS` (generated; readable in the Railway dashboard)
 - [x] Confirm both services reach `SUCCESS` and the pre-deploy migration ran
-- [ ] Seed once: `railway ssh --service backend` and run `SEED_DATA=true /app/seed`
+- [x] Seed once: `railway ssh --service backend` and run `SEED_DATA=true /app/seed`
 - [x] Add `app.trivialize.me` to `frontend` with the CLI or dashboard (IaC can't register custom domains), then add the DNS records at the registrar
 - [x] Record the domain in `.railway/railway.ts` (`railway config pull --force` would overwrite the hand-written file, so read it with `--json` and add it by hand), then check that `railway config plan` shows no changes
-- [ ] Log in, browse questions, upload a document and confirm it survives a redeploy
+- [x] Log in, browse questions, upload a document and confirm it survives a redeploy
 
 ## Things to know
 
 - `railway.json` / `railway.toml` stopped being read on 2026-12-01. Use `.railway/railway.ts` only.
 - Never run `railway config apply --yes` or `--confirm-destructive` without explicit approval of that exact plan.
-- The seeder stops if the company already exists, so running it twice is safe.
+- The seeder creates three accounts: admin (`ADMIN_USER`, no content), your own (`DEV_USER`, with sample content) and the shared demo. It skips accounts that already exist, so running it twice is safe, but it always resets the demo.
+- The `demo-reset` cron service deletes the demo company (its content cascades) and reseeds it nightly at 03:00 Bangkok time. Anyone can enter the demo at `/demo`; uploads are refused for it.
 - Uploads are served through the frontend's `/uploads/*` passthrough, so the backend needs no public domain.
 - `BODY_SIZE_LIMIT=16M` on the frontend lets uploads up to the backend's 15MB limit through the form actions.
 - Google OAuth isn't wired into the SvelteKit frontend yet. When it is, add `GOOGLE_*` to the backend and register `https://app.trivialize.me/auth/callback/google` with Google.
+
+## Demo and dev account (TRIV-1)
+
+- [ ] Set `DEV_USER` and `DEV_PASS` on `backend`
+- [ ] Merge, then run `railway config plan` and confirm it only adds `demo-reset` and the two variables before `railway config apply`
+- [ ] Confirm the pre-deploy migration reached version 3 (cascading deletes)
+- [ ] Seed again: `railway ssh --service backend` and run `SEED_DATA=true /app/seed`
+- [ ] Open `https://app.trivialize.me/demo` and check the banner, then log in as `DEV_USER`
+- [ ] Run the `demo-reset` service once by hand and confirm it succeeds
 
 ## Follow-ups
 

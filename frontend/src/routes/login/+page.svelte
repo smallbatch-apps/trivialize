@@ -33,7 +33,7 @@
 
     <!-- Catalog-spine motif -->
     <div class="flex items-end gap-1.5 mt-6 relative z-10">
-      {#each spineHues as hue, i}
+      {#each spineHues as hue, i (hue)}
         <div
           class="w-2.5 rounded-sm opacity-85"
           style="height: {spineHeights[i]}px; background: oklch(0.62 0.13 {hue});"
@@ -90,6 +90,19 @@
           Sign in
         </button>
       </form>
+
+      <div class="flex items-center gap-3 my-5 text-xs text-ink-ghost">
+        <div class="flex-1 h-px bg-line"></div>
+        or
+        <div class="flex-1 h-px bg-line"></div>
+      </div>
+
+      <a
+        href="/demo"
+        class="w-full h-11 rounded-lg border border-line-strong bg-surface text-ink font-semibold text-sm grid place-items-center transition-all hover:bg-paper-2 active:translate-y-px"
+      >
+        Explore the demo
+      </a>
     </div>
   </div>
 </div>
