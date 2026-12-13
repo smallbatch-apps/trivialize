@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "line-item@line-item": true
+  },
+  "extraKnownMarketplaces": {
+    "line-item": {
+      "source": {
+        "source": "github",
+        "repo": "smallbatch-apps/line-item"
+      }
+    }
+  }
+}
