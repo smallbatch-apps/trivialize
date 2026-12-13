@@ -43,13 +43,17 @@ Deploying Trivialize to Railway at `app.trivialize.me`, leaving the apex `trivia
 
 ## Promo site (TRIV-12)
 
-The `site` service builds `/site` with Railpack (`npm run build`) and serves `site/public` as static files (`RAILPACK_SPA_OUTPUT_DIR=public`, no start command).
+The `site` service builds `/site` with Railpack (`npm run build`) and serves `site/public` as a static Website from Railway's CDN. The Website switch, the output directory (`public`) and the fallback file (deliberately empty) are dashboard settings that IaC can't express; only the `cdn.enabled` the switch turns on is recorded in `.railway/railway.ts`.
 
-- [ ] Merge the TRIV-12 PR, then run `railway config plan` and confirm it only adds `site` before `railway config apply`
-- [ ] Confirm the `site` deployment reaches `SUCCESS` and is served as a static website
-- [ ] Check that an unknown path returns a 404 rather than the landing page; if it doesn't, turn off SPA fallback
-- [ ] Add `trivialize.me` (and `www`) to `site` with the CLI or dashboard, add the DNS records at the registrar, and record the domain in `.railway/railway.ts`
-- [ ] Make the `og:image` URLs absolute on both pages now that the domain is known
+Don't set `RAILPACK_SPA_OUTPUT_DIR`: it marks the site as a single-page app, which makes Railway detect `index.html` as the fallback file and serve the landing page with a 200 for every unknown path.
+
+- [x] Merge the TRIV-12 PR, then run `railway config plan` and confirm it only adds `site` before `railway config apply`
+- [x] Confirm the `site` deployment reaches `SUCCESS`
+- [x] Add `trivialize.me` to `site` with the CLI and record it in `.railway/railway.ts` (`railway config plan` shows no changes)
+- [x] At Namecheap, add the `_railway-verify` TXT record and an ALIAS record for `@` pointing at the target from `railway domain status trivialize.me --service site`, then wait for the certificate
+- [x] Switch `site` to a Website in the dashboard and record `cdn: { enabled: true }` in `.railway/railway.ts` (`railway config plan` shows no changes)
+- [x] Check that an unknown path returns a 404 rather than the landing page (fixed by setting the output directory explicitly and deleting `RAILPACK_SPA_OUTPUT_DIR`)
+- [x] Make the `og:image` URLs absolute on both pages now that the domain is known
 
 ## Follow-ups
 
