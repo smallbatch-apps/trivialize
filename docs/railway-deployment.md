@@ -53,7 +53,6 @@ Don't set `RAILPACK_SPA_OUTPUT_DIR`: it marks the site as a single-page app, whi
 - [x] At Namecheap, add the `_railway-verify` TXT record and an ALIAS record for `@` pointing at the target from `railway domain status trivialize.me --service site`, then wait for the certificate
 - [x] Switch `site` to a Website in the dashboard and record `cdn: { enabled: true }` in `.railway/railway.ts` (`railway config plan` shows no changes)
 - [x] Check that an unknown path returns a 404 rather than the landing page (fixed by setting the output directory explicitly and deleting `RAILPACK_SPA_OUTPUT_DIR`)
-- [ ] Decide whether `www.trivialize.me` should exist; Railway can't redirect it to the apex on its own
 - [x] Make the `og:image` URLs absolute on both pages now that the domain is known
 
 ## Follow-ups
