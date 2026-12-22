@@ -15,26 +15,28 @@ import (
 )
 
 type Seeder struct {
-	queries   *sqlcdb.Queries
-	companies *services.CompanyService
-	users     *services.UserService
-	tags      *services.TagService
-	questions *services.QuestionService
-	answers   *services.AnswerService
-	series    *services.SeriesService
-	events    *services.EventService
+	queries       *sqlcdb.Queries
+	companies     *services.CompanyService
+	users         *services.UserService
+	subscriptions *services.SubscriptionService
+	tags          *services.TagService
+	questions     *services.QuestionService
+	answers       *services.AnswerService
+	series        *services.SeriesService
+	events        *services.EventService
 }
 
 func newSeeder(q *sqlcdb.Queries) *Seeder {
 	return &Seeder{
-		queries:   q,
-		companies: &services.CompanyService{Queries: q},
-		users:     &services.UserService{Queries: q},
-		tags:      &services.TagService{Queries: q},
-		questions: &services.QuestionService{Queries: q},
-		answers:   &services.AnswerService{Queries: q},
-		series:    &services.SeriesService{Queries: q},
-		events:    &services.EventService{Queries: q},
+		queries:       q,
+		companies:     &services.CompanyService{Queries: q},
+		users:         &services.UserService{Queries: q},
+		subscriptions: &services.SubscriptionService{Queries: q},
+		tags:          &services.TagService{Queries: q},
+		questions:     &services.QuestionService{Queries: q},
+		answers:       &services.AnswerService{Queries: q},
+		series:        &services.SeriesService{Queries: q},
+		events:        &services.EventService{Queries: q},
 	}
 }
 
@@ -72,18 +74,20 @@ func (s *Seeder) EnsureCompany(ctx context.Context, id uuid.UUID, name string) (
 }
 
 func (s *Seeder) UserExists(ctx context.Context, email string) (bool, error) {
-	_, err := s.queries.GetUserByEmail(ctx, email)
+	_, err := s.queries.GetUserByEmail(ctx, services.NormalizeEmail(email))
 	if errors.Is(err, pgx.ErrNoRows) {
 		return false, nil
 	}
 	return err == nil, err
 }
 
-// CreateUser creates the user, and a company named after them when companyID is nil.
+// CreateUser creates the user, and a company named after them when companyID is nil; seeded companies never pay.
 func (s *Seeder) CreateUser(ctx context.Context, name, email, password string, companyID uuid.UUID) (models.User, error) {
 	user := models.User{Name: name, Email: email, Password: password, CompanyID: companyID}
-	err := s.users.CreateUser(ctx, &user)
-	return user, err
+	if err := s.users.CreateUser(ctx, &user); err != nil {
+		return user, err
+	}
+	return user, s.subscriptions.Create(ctx, user.CompanyID, true)
 }
 
 func (s *Seeder) Content(ctx context.Context, companyID uuid.UUID) error {

@@ -153,6 +153,16 @@ type Slide struct {
 	NextID     pgtype.UUID
 }
 
+type Subscription struct {
+	CompanyID      uuid.UUID
+	Status         string
+	Complimentary  bool
+	PaidUntil      pgtype.Timestamptz
+	CustomerID     string
+	SubscriptionID string
+	UpdatedAt      pgtype.Timestamptz
+}
+
 type Tag struct {
 	ID                  uuid.UUID
 	Text                string

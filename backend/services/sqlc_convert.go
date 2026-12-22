@@ -279,3 +279,14 @@ func toModelSlide(s sqlcdb.Slide) models.Slide {
 		NextID:     fromUUID(s.NextID),
 	}
 }
+
+func toModelSubscription(s sqlcdb.Subscription) models.Subscription {
+	return models.Subscription{
+		CompanyID:      s.CompanyID,
+		Status:         s.Status,
+		Complimentary:  s.Complimentary,
+		PaidUntil:      toTime(s.PaidUntil),
+		CustomerID:     s.CustomerID,
+		SubscriptionID: s.SubscriptionID,
+	}
+}

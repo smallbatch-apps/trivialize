@@ -15,7 +15,10 @@ import (
 
 type contextKey string
 
-const CompanyIDKey contextKey = "company_id"
+const (
+	CompanyIDKey contextKey = "company_id"
+	EmailKey     contextKey = "email"
+)
 
 const tokenLifetime = 24 * time.Hour
 
@@ -85,6 +88,7 @@ func JWTAuthMiddleware(next http.Handler) http.Handler {
 		}
 
 		ctx := context.WithValue(r.Context(), CompanyIDKey, claims.CompanyID)
+		ctx = context.WithValue(ctx, EmailKey, claims.Email)
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }
@@ -92,4 +96,9 @@ func JWTAuthMiddleware(next http.Handler) http.Handler {
 func GetCompanyID(r *http.Request) (uuid.UUID, bool) {
 	companyID, ok := r.Context().Value(CompanyIDKey).(uuid.UUID)
 	return companyID, ok
+}
+
+func GetEmail(r *http.Request) (string, bool) {
+	email, ok := r.Context().Value(EmailKey).(string)
+	return email, ok
 }
