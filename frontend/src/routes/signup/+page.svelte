@@ -25,12 +25,6 @@
     <a href="https://trivialize.me/privacy/" class="underline hover:text-ink">Privacy Policy</a>.
   </p>
 
-  <p class="text-ink-faint text-center mt-4 text-xs">
-    By creating an account, you agree to the
-    <a href="https://trivialize.me/terms/" class="underline hover:text-ink">Terms</a> and
-    <a href="https://trivialize.me/privacy/" class="underline hover:text-ink">Privacy Policy</a>.
-  </p>
-
   <p class="text-ink-soft text-center mt-6 text-sm">
     Already have an account? <a href="/login" class="text-accent font-semibold hover:underline">Sign in</a>
   </p>
