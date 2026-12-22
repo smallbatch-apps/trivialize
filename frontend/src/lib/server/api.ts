@@ -9,7 +9,8 @@ import type {
   Round,
   QuestionUsage,
   Deck,
-  Slide
+  Slide,
+  Billing
 } from '#lib/types.ts';
 
 type ApiOptions = {
@@ -81,6 +82,25 @@ export async function login(email: string, password: string) {
 
 export async function demoLogin() {
   return apiFetch<LoginResponse>('demo-login', { method: 'POST' });
+}
+
+export async function signup(name: string, email: string, password: string) {
+  return apiFetch<LoginResponse>('signup', {
+    method: 'POST',
+    body: { name, email, password }
+  });
+}
+
+export async function getBilling(token: string) {
+  return apiFetch<Billing>('billing', { token });
+}
+
+export async function createCheckout(token: string) {
+  return apiFetch<{ url: string }>('billing/checkout', { method: 'POST', token });
+}
+
+export async function createPortal(token: string) {
+  return apiFetch<{ url: string }>('billing/portal', { method: 'POST', token });
 }
 
 export async function oauthCallback(provider: string, code: string) {

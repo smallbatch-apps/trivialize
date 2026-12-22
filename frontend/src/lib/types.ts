@@ -126,3 +126,21 @@ export const SLIDE_TYPE_LABELS: Record<number, string> = {
 
 export const SLIDE_TYPE_ROUND_TITLE = 2;
 export const SLIDE_TYPE_ANSWER = 6;
+
+export type SubscriptionStatus =
+  | 'none'
+  | 'pending'
+  | 'active'
+  | 'past_due'
+  | 'on_hold'
+  | 'paused'
+  | 'cancelled'
+  | 'failed'
+  | 'expired';
+
+export type Billing = {
+  status: SubscriptionStatus;
+  entitled: boolean;
+  paid_until: string | null;
+  can_manage: boolean;
+};

@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"strings"
 
 	"github.com/google/uuid"
 	"github.com/smallbatch-apps/trivialize/backend/database"
@@ -42,7 +43,7 @@ func (s *UserService) CreateUser(ctx context.Context, user *models.User) error {
 	row, err := s.Queries.CreateUser(ctx, sqlcdb.CreateUserParams{
 		ID:        user.ID,
 		Name:      user.Name,
-		Email:     user.Email,
+		Email:     NormalizeEmail(user.Email),
 		Image:     user.Image,
 		Password:  hashed,
 		CompanyID: user.CompanyID,
@@ -56,7 +57,7 @@ func (s *UserService) CreateUser(ctx context.Context, user *models.User) error {
 
 // unscoped by design: login runs before the company is known
 func (s *UserService) GetUserByEmail(ctx context.Context, email string) (models.User, error) {
-	row, err := s.Queries.GetUserByEmail(ctx, email)
+	row, err := s.Queries.GetUserByEmail(ctx, NormalizeEmail(email))
 	if err != nil {
 		return models.User{}, err
 	}
@@ -90,4 +91,8 @@ func (s *UserService) FindUsersByEmailForCompany(ctx context.Context, email stri
 		users = append(users, toModelUser(r))
 	}
 	return users, nil
+}
+
+func NormalizeEmail(email string) string {
+	return strings.ToLower(strings.TrimSpace(email))
 }

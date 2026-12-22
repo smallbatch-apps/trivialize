@@ -2,6 +2,7 @@
   import { page } from '$app/state';
   import Icon from '#lib/components/ui/Icon.svelte';
   import DemoBanner from '#lib/components/DemoBanner.svelte';
+  import BillingBanner from '#lib/components/BillingBanner.svelte';
   import type { LayoutData } from './$types';
   import type { Snippet } from 'svelte';
 
@@ -32,6 +33,8 @@
 
   {#if data.user.demo}
     <DemoBanner />
+  {:else if data.billing && !data.billing.entitled}
+    <BillingBanner billing={data.billing} />
   {/if}
 
   <!-- Topbar: 56px -->
@@ -96,6 +99,17 @@
             <div class="font-bold text-sm">{data.user.name}</div>
             <div class="text-xs text-ink-faint mt-0.5">{data.user.email}</div>
           </div>
+          {#if data.billing?.can_manage}
+            <form method="POST" action="/billing/portal">
+              <button
+                class="flex items-center gap-2.5 w-full text-left px-2.5 py-2 rounded border-none bg-transparent text-ink-soft font-semibold text-sm cursor-pointer hover:bg-paper-2 hover:text-ink transition-all"
+                type="submit"
+              >
+                <Icon icon="credit-card" size="sm" />
+                Manage billing
+              </button>
+            </form>
+          {/if}
           <form method="POST" action="/logout">
             <button
               class="flex items-center gap-2.5 w-full text-left px-2.5 py-2 rounded border-none bg-transparent text-ink-soft font-semibold text-sm cursor-pointer hover:bg-paper-2 hover:text-ink transition-all"
