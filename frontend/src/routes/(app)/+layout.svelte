@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import Icon from '#lib/components/ui/Icon.svelte';
+  import Logo from '#lib/components/ui/Logo.svelte';
   import DemoBanner from '#lib/components/DemoBanner.svelte';
   import BillingBanner from '#lib/components/BillingBanner.svelte';
   import type { LayoutData } from './$types';
@@ -42,9 +43,7 @@
 
     <!-- Brand -->
     <div class="flex items-center gap-2.5 pr-2">
-      <div class="size-8 rounded-lg bg-accent grid place-items-center text-accent-ink font-serif font-extrabold text-lg flex-none ring-1 ring-inset ring-white/10">
-        T
-      </div>
+      <Logo size={40} alt="" class="flex-none" />
       <div class="font-serif font-bold text-lg tracking-tight">
         Trivia<b class="text-accent">lize</b>
       </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Logo from '#lib/components/ui/Logo.svelte';
   import type { Snippet } from 'svelte';
 
   interface Props {
@@ -20,7 +21,7 @@
   <div class="relative bg-surface border-r border-line px-14 py-11 flex flex-col overflow-hidden">
 
     <div class="flex items-center gap-2.5 relative z-10">
-      <div class="size-8 rounded-lg bg-accent grid place-items-center text-accent-ink font-serif font-extrabold text-lg flex-none ring-1 ring-inset ring-white/10">T</div>
+      <Logo size={40} alt="" class="flex-none" />
       <div class="font-serif font-bold text-lg tracking-tight">Trivia<b class="text-accent">lize</b></div>
     </div>
 
